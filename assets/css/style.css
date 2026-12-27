@@ -1117,3 +1117,16 @@ button{
 @media (min-width:1281px) { /* hi-res laptops and desktops */ }
 /* Latar kuning Krafhic */
 body{background-color:var(--kuning);}
+
+/* Font judul */
+@font-face {
+  font-family: 'Knifer';
+  src: url('Knifer_200.otf') format('opentype');
+  font-display: swap;
+}
+h1.display {
+  font-family: 'Knifer', sans-serif;
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
