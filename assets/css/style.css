@@ -1120,13 +1120,13 @@ body{background-color:var(--kuning);}
 
 /* Font judul */
 @font-face {
-  font-family: 'Knifer';
-  src: url('Knifer_200.otf') format('opentype');
+  font-family: 'SuperBrain';
+  src: url('SuperBrain-yYjL2.ttf') format('truetype');
   font-display: swap;
 }
 h1.display {
-  font-family: 'Knifer', sans-serif;
-  font-size: clamp(3.5rem, 9vw, 6rem);
+  font-family: 'SuperBrain', sans-serif;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
