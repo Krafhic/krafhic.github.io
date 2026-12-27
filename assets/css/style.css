@@ -1176,6 +1176,12 @@ body, h2, h3, h4, h5, h6, p, a, li, span, div, input, textarea, button {
   border: none;
 }
 
+/* Garis pop-up karya */
+.modal-content,
+.modal-body img {
+  border: none;
+}
+
 /* Garis pembatas section */
 #about, #contact {
   background-image: linear-gradient(rgba(31,32,32,.3), rgba(31,32,32,.3));
