@@ -1130,3 +1130,13 @@ h1.display {
   font-weight: 400;
   letter-spacing: 0.02em;
 }
+
+/* Font teks */
+@font-face {
+  font-family: 'TeksKrafhic';
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5.1.0/files/fredoka-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+body, h2, h3, h4, h5, h6, p, a, li, span, div, input, textarea, button {
+  font-family: 'TeksKrafhic', sans-serif;
+}
