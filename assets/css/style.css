@@ -1222,3 +1222,8 @@ body, h2, h3, h4, h5, h6, p, a, li, span, div, input, textarea, button {
     box-shadow: 0 6px 0 rgba(31,32,32,.25);
   }
 }
+
+/* Sosmed di menu HP */
+.menu-sosmed{position:absolute;left:0;right:0;bottom:18vh;display:flex;justify-content:space-around;padding:20px 16px 0;border-top:1px solid rgba(31,32,32,.3);}
+.menu-sosmed a{color:#1F2020;text-decoration:none;font-size:16px;padding:10px 6px;}
+@media (min-width:641px){ .menu-sosmed{display:none;} }
