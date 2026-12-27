@@ -1,13 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto+Slab:wght@100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
 
 :root{
+  --kuning: #FFBB33;
   --text-color: #1F2020;
   --dark: #25282A;
   --dark-muted: #656767;
   --dark-hover: #393C3D;
   --silver: #E4E4E2;
   --light: #F9F6EF;
-  --muted: #868686;
+  --muted: #4f4a3d;
   --pacific-blue: #0c1113;
   --second-blue: #215E7C;
   --whatsapp: #075E54;
@@ -120,7 +121,7 @@ button{
   padding: 0px var(--space-large);
   height: 60px;
   width: 100%;
-  background-color: white;
+  background-color: var(--kuning);
   transition: all .3s ease-out;
   transition: all .3s ease-out;
   z-index: var(--navbar-index);
@@ -208,7 +209,7 @@ button{
   padding: var(--space-xx-large) 0;
   height: 100vh;
   width: 100%;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 187, 51, 0.75);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
@@ -220,7 +221,7 @@ button{
 .navbar-show{
   height: 100vh;
   width: 100%;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 187, 51, 0.75);
   border-radius: 16px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(9px);
@@ -289,7 +290,7 @@ button{
 }
 
 .blur{
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(255, 187, 51, 0.97);
   backdrop-filter: blur(3.7px);
   -webkit-backdrop-filter: blur(3.7px);
 }
@@ -325,7 +326,7 @@ button{
   left: 0;
   width: calc(100%);
   height: calc(100%);
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 187, 51, 0.6);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
@@ -489,7 +490,7 @@ button{
 .contact-section textarea:focus-within{
   outline: none;
   border: 1px solid var(--dark);
-  background-color: white;
+  background-color: var(--kuning);
 }
 
 .contact-section button{
@@ -649,7 +650,7 @@ button{
   width: 320px;
   height: auto;
   max-height: 100vh;
-  background-color: white;
+  background-color: var(--kuning);
   border-radius: 8px;
   border: 1px solid var(--silver);
   overflow-y: auto;
@@ -783,7 +784,7 @@ button{
 @media (min-width:641px){
 
   .sticky{
-    background: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 187, 51, 0.75);
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     backdrop-filter: blur(9px);
     -webkit-backdrop-filter: blur(9px);
@@ -1114,3 +1115,5 @@ button{
   }
 }
 @media (min-width:1281px) { /* hi-res laptops and desktops */ }
+/* Latar kuning Krafhic */
+body{background-color:var(--kuning);}
