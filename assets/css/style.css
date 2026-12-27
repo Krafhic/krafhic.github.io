@@ -1164,3 +1164,14 @@ body, h2, h3, h4, h5, h6, p, a, li, span, div, input, textarea, button {
   #contact .payment-item{width:64px;height:40px;background:rgba(255,255,255,.55);}
   #contact .payment-item img{width:46px;}
 }
+
+/* Garis tepi galeri */
+.gallery-wrapper .item-gallery,
+.gallery-wrapper .item-gallery:hover {
+  border: none;
+}
+
+/* Garis foto profil */
+.img-profile {
+  border: none;
+}
