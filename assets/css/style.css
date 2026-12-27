@@ -1122,7 +1122,7 @@ body{background-color:var(--kuning);}
 @font-face {
   font-family: 'SuperBrain';
   src: url('SuperBrain-yYjL2.ttf') format('truetype');
-  font-display: swap;
+  font-display: block;
 }
 h1.display {
   font-family: 'SuperBrain', sans-serif;
@@ -1209,5 +1209,16 @@ body, h2, h3, h4, h5, h6, p, a, li, span, div, input, textarea, button {
   }
   #contact .other-contact-content a:hover i {
     filter: brightness(0) invert(1);
+  }
+}
+
+/* Efek hover Send Message */
+@media (hover: hover) and (min-width: 1025px) {
+  #contact button {
+    transition: background-color .25s, transform .25s, box-shadow .25s;
+  }
+  #contact button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 0 rgba(31,32,32,.25);
   }
 }
