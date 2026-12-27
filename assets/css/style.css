@@ -127,7 +127,7 @@ button{
 }
 
 .nav-brand img{
-  height: 44px;
+  height: 30px;
   width: auto;
 }
 
@@ -800,7 +800,7 @@ button{
   }
 
   .nav-brand img{
-    height: 80px;
+    height: 38px;
   }
 
   #menu-toggle{
@@ -950,7 +950,7 @@ button{
     padding: 0px var(--space-xx-large);
   }
   .nav-brand img{
-    height: 120px;
+    height: 44px;
   }
 
   /* ============================= Illustration =============================== */
