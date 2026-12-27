@@ -30,6 +30,11 @@
         <li class="nav-item"><a href="#about">About</a></li>
         <li class="nav-item"><a href="#contact">Contact</a></li>
       </ul>
+      <div class="menu-sosmed">
+        <a data-type="whatsapp" href="#contact" target="_blank">WhatsApp</a>
+        <a data-type="email" href="#contact">E-mail</a>
+        <a data-type="instagram" href="#contact" target="_blank">Instagram</a>
+      </div>
     </div>
   </nav>
 
@@ -612,6 +617,13 @@
       $('.footer .copyright span').html(currentYear);
     });
 
+  </script>
+  <script>
+    // Link sosmed di menu mengikuti config/index.json
+    fetch('config/index.json').then(r => r.json()).then(d => d.config.links.forEach(l => {
+      const a = document.querySelector(`.menu-sosmed [data-type="${l.type}"]`);
+      if (a) a.href = l.link.replace('mailto: ', 'mailto:');
+    }));
   </script>
 </body>
 </html>
