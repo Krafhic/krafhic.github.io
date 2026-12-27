@@ -1186,3 +1186,22 @@ body, h2, h3, h4, h5, h6, p, a, li, span, div, input, textarea, button {
 #illustration, #about {
   padding-bottom: 48px;
 }
+
+/* Efek hover Also on */
+@media (hover: hover) and (min-width: 1025px) {
+  #contact .other-contact-content a {
+    transition: background-color .25s, color .25s, transform .25s, box-shadow .25s;
+  }
+  #contact .other-contact-content a:hover {
+    background-color: #1F2020;
+    color: #F9F6EF;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 0 rgba(31,32,32,.25);
+  }
+  #contact .other-contact-content a:hover span {
+    color: #F9F6EF;
+  }
+  #contact .other-contact-content a:hover i {
+    filter: brightness(0) invert(1);
+  }
+}
