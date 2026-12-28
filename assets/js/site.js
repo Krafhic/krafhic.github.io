@@ -190,7 +190,7 @@ function showDetail(w) {
   gallery.append(stage,controls,thumbs);
   const info = el('div','detail-info');
   info.append(el('p','eyebrow','KRAFHIC / ARTWORK'),el('h1','detail-title',w.title));
-  info.append(el('p','detail-meta',[...(w.categories || []),w.year,w.technique].filter(Boolean).join(' · ')));
+  info.append(el('p','detail-meta',[w.workType,w.client,...(w.categories || []),w.year,w.technique].filter(Boolean).join(' · ')));
   if (w.description) info.append(el('p','detail-description',w.description));
   const commission = el('a','collection-link','Request a similar illustration ↗');
   commission.href = contactUrl(w.id).href;
@@ -217,7 +217,7 @@ setupProfile();
 read('config/artworks.json').then(data => {
   works = Array.isArray(data) ? data.filter(w => w.id && w.title && w.cover) : [];
   if ($('home-gallery')) {
-    const featured = works.filter(w => w.featured);
+    const featured = works.filter(w => w.featured).slice(0,8);
     $('home-gallery').replaceChildren(...featured.map(w => coverCard(w,true)));
     if (!featured.length) $('home-status').textContent = 'Explore the illustration archive for all works.';
     const id = new URL(location.href).searchParams.get('commission');

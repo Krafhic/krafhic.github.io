@@ -1,0 +1,52 @@
+{
+  "headline": "Custom Vector Illustration",
+  "intro": "From cars to creatures and characters: artwork built sharp at any size. Bitmap artwork is available on request.",
+  "status": "open",
+  "statusNote": "",
+  "about": [
+    "One day it's a car. Another day it's a creature, a character, or something I can't quite put a name to.",
+    "I'm Kaka Rome, the illustrator behind Krafhic, based in West Java, Indonesia.",
+    "I've been drawing digitally since 2020, and this website is a home for the things that come out of it.",
+    "Different subjects, different moods, same person behind the pen."
+  ],
+  "services": [
+    {
+      "name": "Vector illustration",
+      "description": "Custom artwork of vehicles, characters or creatures, drawn as clean, scalable vectors.",
+      "delivery": "",
+      "price": ""
+    },
+    {
+      "name": "T-shirt graphics",
+      "description": "Artwork composed for apparel, with type and layout.",
+      "delivery": "",
+      "price": ""
+    },
+    {
+      "name": "Poster and cover art",
+      "description": "Posters and single or album covers built around your idea.",
+      "delivery": "",
+      "price": ""
+    }
+  ],
+  "steps": [
+    {
+      "title": "Brief",
+      "text": "Tell me the subject, where the artwork will be used, and your deadline."
+    },
+    {
+      "title": "Sketch",
+      "text": "You review the composition before the detail work starts."
+    },
+    {
+      "title": "Artwork",
+      "text": "I draw the lines and colour, then you check the result."
+    },
+    {
+      "title": "Delivery",
+      "text": "You receive the final files."
+    }
+  ],
+  "faq": [],
+  "testimonials": []
+}

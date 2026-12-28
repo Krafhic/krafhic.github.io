@@ -15,7 +15,9 @@
         "src": "assets/img/illustrations/1.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "blue-gryphon",
@@ -24,7 +26,7 @@
     "categories": [
       "Fantasy"
     ],
-    "description": "A majestic blue-green gryphon clings to a sheer cliff face, its powerful claws gripping the rocky surface as it scan the horizon with fierce eyes.",
+    "description": "A majestic blue-green gryphon clings to a sheer cliff face, its powerful claws gripping the rocky surface as it scans the horizon with fierce eyes.",
     "technique": "",
     "featured": true,
     "cover": "assets/img/illustrations/2.jpeg",
@@ -33,7 +35,9 @@
         "src": "assets/img/illustrations/2.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "broly",
@@ -45,14 +49,16 @@
     ],
     "description": "Broly: The Legendary Super Saiyan. Exudes raw power with his imposing figure, green hair and crackling aura set against a backdrop of chaotic energy waves.",
     "technique": "",
-    "featured": true,
+    "featured": false,
     "cover": "assets/img/illustrations/3.jpeg",
     "slides": [
       {
         "src": "assets/img/illustrations/3.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "Fan art",
+    "client": ""
   },
   {
     "id": "onset",
@@ -61,7 +67,7 @@
     "categories": [
       "Apparel"
     ],
-    "description": "ONSET marks the beginning of an illustrator's journey to build a compelling portfolio. It’s a phase of creative exploration and skill development to showcasing personal style.",
+    "description": "A red Chevrolet pickup framed by bold racing-style type and graphic stripes.",
     "technique": "",
     "featured": true,
     "cover": "assets/img/illustrations/4.jpeg",
@@ -70,7 +76,9 @@
         "src": "assets/img/illustrations/4.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "silverado-syndicate",
@@ -79,7 +87,7 @@
     "categories": [
       "Automotive"
     ],
-    "description": "Clean designs inspired by the white Silverado truck. This illustrations reflect strength, precision, and a modern edge, with a focus on creating bold, solid color.",
+    "description": "Clean design inspired by the white Silverado truck. The illustration reflects strength, precision and a modern edge, with a focus on bold, solid colour.",
     "technique": "",
     "featured": true,
     "cover": "assets/img/illustrations/5.jpeg",
@@ -88,7 +96,9 @@
         "src": "assets/img/illustrations/5.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "infiniti-g35",
@@ -97,7 +107,7 @@
     "categories": [
       "Automotive"
     ],
-    "description": "This illustration features an Infiniti G35 set Japanese backdrop with a blooming sakura tree, with falling gently around the car. The Red Sun and Mountain evoke essence of Japan.",
+    "description": "An Infiniti G35 set against a Japanese backdrop of blooming sakura, with petals falling gently around the car. The red sun and mountain evoke the essence of Japan.",
     "technique": "",
     "featured": true,
     "cover": "assets/img/illustrations/6.jpeg",
@@ -106,7 +116,9 @@
         "src": "assets/img/illustrations/6.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "prestigefilm",
@@ -117,14 +129,16 @@
     ],
     "description": "",
     "technique": "",
-    "featured": false,
+    "featured": true,
     "cover": "assets/img/illustrations/7.jpeg",
     "slides": [
       {
         "src": "assets/img/illustrations/7.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "the-wire-daddy",
@@ -142,7 +156,9 @@
         "src": "assets/img/illustrations/8.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "the-shadow-swordsman",
@@ -161,7 +177,9 @@
         "src": "assets/img/illustrations/9.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "artwork-10",
@@ -179,7 +197,9 @@
         "src": "assets/img/illustrations/10.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "el-hellcat",
@@ -197,7 +217,9 @@
         "src": "assets/img/illustrations/11.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "artwork-12",
@@ -215,7 +237,9 @@
         "src": "assets/img/illustrations/12.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "vorrei",
@@ -226,14 +250,16 @@
     ],
     "description": "I illustrated this cover song for Italian singer Anna Turrei, who’s dropping her new single Vorrei. It’s set in Los Angeles, with its iconic beaches running along the beautiful city. The warm colors match the summer vibe of the song, set to release soon.",
     "technique": "",
-    "featured": false,
+    "featured": true,
     "cover": "assets/img/illustrations/13.jpeg",
     "slides": [
       {
         "src": "assets/img/illustrations/13.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "Client work",
+    "client": "Anna Turrei"
   },
   {
     "id": "retro-style",
@@ -251,7 +277,9 @@
         "src": "assets/img/illustrations/14.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "artwork-15",
@@ -269,7 +297,9 @@
         "src": "assets/img/illustrations/15.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "atlanta-racing",
@@ -287,7 +317,9 @@
         "src": "assets/img/illustrations/16.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   },
   {
     "id": "el-camaro",
@@ -298,13 +330,15 @@
     ],
     "description": "",
     "technique": "",
-    "featured": false,
+    "featured": true,
     "cover": "assets/img/illustrations/17.jpeg",
     "slides": [
       {
         "src": "assets/img/illustrations/17.jpeg",
         "label": "Final artwork"
       }
-    ]
+    ],
+    "workType": "",
+    "client": ""
   }
 ]
