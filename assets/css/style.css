@@ -1227,3 +1227,13 @@ body, h2, h3, h4, h5, h6, p, a, li, span, div, input, textarea, button {
 .menu-sosmed{position:absolute;left:0;right:0;top:calc(100vh - 160px);top:max(340px, calc(100svh - 90px - env(safe-area-inset-bottom, 0px)));display:flex;justify-content:space-around;padding:0 16px;border:none;}
 .menu-sosmed a{color:#1F2020;text-decoration:none;font-size:16px;padding:10px 6px;}
 @media (min-width:641px){ .menu-sosmed{display:none;} }
+
+/* Animasi sosmed mengikuti menu */
+.menu-sosmed {
+  transform: translateX(100%);
+  transition: transform .45s ease-out;
+}
+.nav-show .menu-sosmed {
+  transform: translateX(0);
+    transition-delay: .15s;
+}
