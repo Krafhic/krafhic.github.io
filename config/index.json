@@ -6,66 +6,48 @@
         "link": "mailto:karome.project@gmail.com"
       },
       {
-        "type": "behance", 
+        "type": "behance",
         "link": "https://www.behance.net/kakarome"
       },
       {
-        "type": "instagram", 
+        "type": "instagram",
         "link": "https://www.instagram.com/krafhic"
       },
       {
-        "type": "thumblr", 
+        "type": "thumblr",
         "link": "https://www.tumblr.com/kkromee"
       },
       {
-        "type": "pinterest", 
+        "type": "pinterest",
         "link": "https://pin.it/3VXnurQxO"
       },
       {
-        "type": "whatsapp", 
+        "type": "whatsapp",
         "link": "https://wa.me/6289651620404"
       },
       {
-        "type": "fiverr", 
+        "type": "fiverr",
         "link": "https://fiverr.com/k2vexel"
       },
       {
-        "type": "upwork", 
+        "type": "upwork",
         "link": "https://www.upwork.com/freelancers/~01a4c4465c86a5588a"
       }
     ],
-    "illustrations":{
-      "original_path": "/assets/img/illustrations",
-      "thumbnail_path": "/assets/img/illustrations/thumbnails",
-      "total_image": 16,
-      "images":[
-        {"name": "Red Cephalopoda", "filename": "1.jpeg"},
-        {"name": "Blue Gryphon", "filename": "2.jpeg"},
-        {"name": "Broly", "filename": "3.jpeg"},
-        {"name": "Onset", "filename": "4.jpeg"},
-        {"name": "Silverado Syndicate", "filename": "5.jpeg"},
-        {"name": "Infiniti G35", "filename": "6.jpeg"},
-        {"name": "Prestigefilm", "filename": "7.jpeg"},
-        {"name": "The Wire Daddy", "filename": "8.jpeg"},
-        {"name": "The Shadow Swordsman", "filename": "9.jpeg"},
-        {"name": "Artwork-10", "filename": "10.jpeg"},
-        {"name": "El Hellcat", "filename": "11.jpeg"},
-        {"name": "Artwork-12", "filename": "12.jpeg"},
-        {"name": "Vorrei", "filename": "13.jpeg"},
-        {"name": "Retro Style", "filename": "14.jpeg"},
-        {"name": "Artwork-15", "filename": "15.jpeg"},
-        {"name": "Atlanta Racing", "filename": "16.jpeg"},
-        {"name": "El Camaro", "filename": "17.jpeg"}
-      ]
-    },
-    "profile":{
+    "profile": {
       "tagline": "Vector Illustration & Custom Artwork",
-      "services": ["Vector Illustration", "Automotive Artwork", "T-Shirt Graphics", "Poster Design"],
+      "services": [
+        "Vector Illustration",
+        "Automotive Artwork",
+        "T-Shirt Graphics",
+        "Poster Design"
+      ],
       "experience": "",
-      "tools": ["Affinity Designer", "Canva", "Procreate"]
-    },
-    "about":{
-      "description": "<span>One day it's a car. Another day it's a creature, a character, or something I can't quite put a name to.</span><span>I'm Kaka Rome, the illustrator behind Krafhic, based in Indonesia.</span><span>I've been drawing digitally since 2020, and this website is a home for the things that come out of it.</span><span>Different subjects, different moods, same person behind the pen.</span>"
+      "tools": [
+        "Affinity Designer",
+        "Canva",
+        "Procreate"
+      ]
     }
   }
 }
