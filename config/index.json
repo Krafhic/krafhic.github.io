@@ -61,11 +61,11 @@
     "profile":{
       "tagline": "Vector Illustration & Custom Artwork",
       "services": ["Vector Illustration", "Automotive Artwork", "T-Shirt Graphics", "Poster Design"],
-      "experience": "Illustrating since 2020",
-      "tools": ["Affinity Designer", "Canva"]
+      "experience": "",
+      "tools": ["Affinity Designer", "Canva", "Procreate"]
     },
     "about":{
-      "description": "<span>One day it's a car. Another day it's a creature, a character, or something I can't quite put a name to.</span><span>I'm Kaka Rome, the illustrator behind Krafhic, based in West Java, Indonesia.</span><span>I've been drawing digitally since 2020, and this website is a home for the things that come out of it.</span><span>Different subjects, different moods, same person behind the pen.</span>"
+      "description": "<span>One day it's a car. Another day it's a creature, a character, or something I can't quite put a name to.</span><span>I'm Kaka Rome, the illustrator behind Krafhic, based in Indonesia.</span><span>I've been drawing digitally since 2020, and this website is a home for the things that come out of it.</span><span>Different subjects, different moods, same person behind the pen.</span>"
     }
   }
 }
