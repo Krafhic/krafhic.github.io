@@ -1267,3 +1267,10 @@ body, h2, h3, h4, h5, h6, p, a, li, span, div, input, textarea, button {
 #contact textarea { font-size: 16px; line-height: 1.4; max-width: 100%; }
 #contact button, #contact .contact-content { max-width: 100%; }
 .commission:focus-visible, #contact button:focus-visible { outline: 3px solid var(--light); outline-offset: 3px; }
+
+/* Deskripsi About */
+.about-section p#about-description { max-width: 100%; text-align: left; font-size: 14px; line-height: 1.65; letter-spacing: normal; word-spacing: normal; }
+#about-description span { display: block; text-wrap: pretty; }
+#about-description span + span { margin-top: 0.8em; }
+@media (min-width: 641px) { .about-section p#about-description { width: 460px; font-size: 15px; } }
+@media (min-width: 1024px) { .about-section p#about-description { width: 560px; font-size: 17px; } }
