@@ -161,7 +161,7 @@
       </ul>
       <p id="experience">Illustrating since 2020</p>
       <p id="tools">Tools: Affinity Designer, Affinity Photo</p>
-      <a class="commission" id="commission" href="https://wa.me/6289651620404?text=Hi%20Krafhic%2C%20I%27d%20like%20to%20commission%20an%20artwork." target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Commission Me</a>
+      <a class="commission" id="commission" href="#contact">Request a Commission</a>
     </div>
     <div class="social-media">
       <div class="social-link"><a id="fiverr" href="#"><i class="fivver-ico"></i></a></div>
@@ -173,20 +173,21 @@
   </section>
 
   <section class="contact-section" id="contact">
-    <h1 class="display">Contact</h1>
+    <h1 class="display">Let's Work Together</h1>
     <div></div>
     <div class="contact-content">
-      <p>Hit me up on WhatsApp anytime!</p>
-      <textarea name="message" id="message" placeholder="Type your message here.."></textarea>
-      <button type="button" id="button-whatsapp"><i class="ri-whatsapp-line"></i> Send Message</button>
+      <p>Have an illustration project in mind? Tell me a little about it.</p>
+      <textarea name="message" id="message" aria-label="Project details" placeholder="Hi! I'm interested in commissioning an illustration. Here's what I have in mind..."></textarea>
+      <button type="button" id="button-whatsapp"><i class="ri-whatsapp-line"></i> Continue to WhatsApp</button>
+      <p class="helper">Your message will be sent through WhatsApp. Check the draft there, then tap Send.</p>
       <a style="display: none;" href="#" id="whatsapp"></a>
     </div>
     <div class="contact-side-content">
       <div class="other-contact-content">
         <p>Also on:</p>
         <ul>
-          <li><a id="email" href="#"><i class="ri-mail-fill"></i><span>rommy@gmail.com</span></a></li>
-          <li><a id="instagram" href="#"><i class="ri-instagram-fill"></i><span>@rommy-instagram</a></span></li>
+          <li><a id="email" href="#"><i class="ri-mail-fill"></i><span>karome.project@gmail.com</span></a></li>
+          <li><a id="instagram" href="#"><i class="ri-instagram-fill"></i><span>@krafhic</span></a></li>
         </ul>
       </div>
       <div class="payment-content">
@@ -380,8 +381,8 @@
     }
 
     function filter_link_to_username(link){
-      if (link.startsWith("mailto: ")) {
-        return link.replace("mailto: ", "");
+      if (link.startsWith("mailto:")) {
+        return link.replace("mailto:", "");
       } else if (link.startsWith("https://www.instagram.com/")) {
         return link.replace("https://www.instagram.com/", "@");
       } else if (link.startsWith("https://www.facebook.com/")) {
@@ -504,10 +505,6 @@
             reset: false
           });
 
-          sr.reveal('.about-section');
-          sr.reveal('.contact-section h1', {origin: 'left'});
-          sr.reveal('.contact-section .contact-content', {origin: 'left'});
-          sr.reveal('.contact-section .contact-side-content', {origin: 'right'});
         }, (err) => {
           console.error(err);
           $('.gallery-wrapper').after(`<p style="text-align: center;"> Illustrations not yet available</p>`);
@@ -555,7 +552,7 @@
           });
         });
         $('#pop-img').click(function(e){
-            event.preventDefault();
+            e.preventDefault();
             window.open($(this).attr("href"), "popupWindow", "width=600,height=600,scrollbars=yes");
         });
 
@@ -602,7 +599,7 @@
                   $target = $(target);
 
               console.log($(window).width());
-              if($(window).width() < 641){
+              if($(window).width() < 641 && $('#menu-toggle input').is(':checked')){
                 $('#menu-toggle input').click(); // Unchecks it
               }
 
@@ -618,15 +615,7 @@
       // ================================== Links ==================================
       let redered_link = run_render_link(config_file);
       redered_link.then(() => {}, (err) => { console.error(err) })
-      $('#button-whatsapp').on("click", (e) => {
-        e.preventDefault(); 
-        let url = $('#whatsapp').attr("href");
-        if($('#message').val() != ""){
-          url += `?text=${$('#message').val()}`;
-        }
-        window.open(url, '_blank')
-      });
-
+      
       // ================================== Footer ==================================
       let currentYear = new Date().getFullYear()
       $('.footer .copyright span').html(currentYear);
@@ -634,6 +623,14 @@
 
   </script>
   <script>
+    // Teruskan isi textarea sebagai draft WhatsApp
+    document.getElementById('button-whatsapp').addEventListener('click', () => {
+      const saved = document.getElementById('whatsapp').getAttribute('href');
+      const base = saved && saved !== '#' ? saved : 'https://wa.me/6289651620404';
+      const text = document.getElementById('message').value.trim();
+      window.open(text ? base + '?text=' + encodeURIComponent(text) : base, '_blank', 'noopener');
+    });
+
     // Teks profil mengikuti config/index.json
     fetch('config/index.json').then(r => r.json()).then(d => {
       const c = d.config, p = c.profile;
@@ -641,8 +638,6 @@
       document.getElementById('services').replaceChildren(...p.services.map(s => Object.assign(document.createElement('li'), { textContent: s })));
       document.getElementById('experience').textContent = p.experience;
       document.getElementById('tools').textContent = 'Tools: ' + p.tools.join(', ');
-      const wa = c.links.find(l => l.type === 'whatsapp');
-      if (wa) document.getElementById('commission').href = wa.link + '?text=' + encodeURIComponent(p.commission_message);
     });
 
     // Tandai menu sesuai section yang sedang dilihat
@@ -664,7 +659,7 @@
     // Link sosmed di menu mengikuti config/index.json
     fetch('config/index.json').then(r => r.json()).then(d => d.config.links.forEach(l => {
       const a = document.querySelector(`.menu-sosmed [data-type="${l.type}"]`);
-      if (a) a.href = l.link.replace('mailto: ', 'mailto:');
+      if (a) a.href = l.link;
     }));
   </script>
 </body>

@@ -1260,3 +1260,10 @@ body, h2, h3, h4, h5, h6, p, a, li, span, div, input, textarea, button {
 /* Teknik dan tahun di popup karya */
 .art-meta { width: 100%; margin-top: 8px; font-size: 13px; }
 .art-meta:empty { display: none; }
+
+/* Inquiry proyek */
+#contact .contact-content .helper { font-size: 13px; margin: 12px 0 0; text-align: center; }
+#contact h1.display { line-height: 1.1; text-align: center; grid-column: 1 / -1; }
+#contact textarea { font-size: 16px; line-height: 1.4; max-width: 100%; }
+#contact button, #contact .contact-content { max-width: 100%; }
+.commission:focus-visible, #contact button:focus-visible { outline: 3px solid var(--light); outline-offset: 3px; }

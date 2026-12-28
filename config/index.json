@@ -3,7 +3,7 @@
     "links": [
       {
         "type": "email",
-        "link": "mailto: karome.project@gmail.com"
+        "link": "mailto:karome.project@gmail.com"
       },
       {
         "type": "behance", 
@@ -62,8 +62,7 @@
       "tagline": "Vector Illustration & Custom Artwork",
       "services": ["Vector Illustration", "Automotive Artwork", "T-Shirt Graphics", "Poster Design"],
       "experience": "Illustrating since 2020",
-      "tools": ["Affinity Designer", "Canva"],
-      "commission_message": "Hi Krafhic, I'd like to commission an artwork."
+      "tools": ["Affinity Designer", "Canva"]
     },
     "about":{
       "description": "Hey! I'm Kaka from West Java, Indonesia. I started designing vector art in 2020, creating pieces for wall décor, mug prints, stickers, and wood prints. I can do all sorts of vector work, like animals, people, and automotive. And also make illustrations for various things like t-shirts and posters, etc. I'm excited to work with brands that share my vibes and I am open to long-term partnerships. If you like my work or have any questions, please feel free to reach out by filling in the contact form and let's connect!"
