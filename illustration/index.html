@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Illustration Archive — Krafhic</title>
+  <link rel="icon" href="../assets/img/logo/logo-icon.ico">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/collection.css">
+</head>
+<body>
+<nav class="nav" id="navbar">
+    <a class="nav-brand" href="../" aria-label="Krafhic home"><img src="../assets/img/logo/logo.svg" alt="Logo"></a>
+    <div id="menu-toggle"><input type="checkbox" aria-label="Toggle navigation"><span></span><span></span><span></span></div>
+    <div class="nav-content" id="nav-content">
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item"><a href="./" aria-current="page">Illustration</a></li>
+        <li class="nav-item"><a href="../#about">About</a></li>
+        <li class="nav-item"><a href="../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="archive">
+    <section id="archive-list">
+      <header class="archive-heading"><p class="eyebrow">KRAFHIC / ART ARCHIVE</p><h1 class="display">Illustration</h1><p>Explore the collection and the work behind each piece.</p></header>
+      <div class="archive-controls">
+        <div id="filters" class="filters" aria-label="Filter by category"></div>
+        <label class="sort-label">Sort <select id="sort"><option value="default">Curated</option><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="az">A–Z</option></select></label>
+      </div>
+      <p id="count" class="archive-count" role="status"></p>
+      <div id="archive-grid" class="archive-grid"></div>
+    </section>
+    <section id="work-detail" hidden aria-label="Artwork details"></section>
+    <p id="archive-status" class="load-message" role="status"></p>
+  </main>
+  <footer class="footer"><div class="copyright">© <span id="current-year">2026</span> KRAFHIC. All Rights Reserved.</div><div class="made-by"><a href="../">Back to Home</a></div></footer>
+  <script type="module" src="../assets/js/site.js"></script>
+</body>
+</html>
