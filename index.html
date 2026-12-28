@@ -40,6 +40,7 @@
 
   <section class="illustration-section" id="illustration">
     <h1 class="display">Feature Works</h1>
+    <p class="tagline" id="tagline">Vector Illustration &amp; Custom Artwork</p>
     <div class="gallery-wrapper">
       <div class="item-gallery">
         <img src="https://dummyimage.com/500x333/25282A/e4e4e2&text=+++Coming+Soon+++" alt="500x333">
@@ -150,6 +151,18 @@
     <h1 class="display">About</h1>
     <img class="img-profile" src="assets/img/about/profile.jpeg" alt="profile-img">
     <p id="about-description">Hey! I'm Kaka from West Java, Indonesia. I started designing vector art in 2020, creating pieces for wall décor, mug prints, stickers, and wood prints. I can do all sorts of vector work, like animals, people, and automotive. And also make illustrations for various things like t-shirts and posters, etc. I'm excited to work with brands that share my vibes and I am open to long-term partnerships. If you like my work or have any questions, please feel free to reach out by filling in the contact form and let's connect!</p>
+    <div class="about-info">
+      <h2>Services</h2>
+      <ul class="services" id="services">
+        <li>Vector Illustration</li>
+        <li>Automotive Artwork</li>
+        <li>T-Shirt Graphics</li>
+        <li>Poster Design</li>
+      </ul>
+      <p id="experience">Illustrating since 2020</p>
+      <p id="tools">Tools: Affinity Designer, Affinity Photo</p>
+      <a class="commission" id="commission" href="https://wa.me/6289651620404?text=Hi%20Krafhic%2C%20I%27d%20like%20to%20commission%20an%20artwork." target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Commission Me</a>
+    </div>
     <div class="social-media">
       <div class="social-link"><a id="fiverr" href="#"><i class="fivver-ico"></i></a></div>
       <div class="social-link"><a id="upwork" href="#"><i class="upwork-ico"></i></a></div>
@@ -206,6 +219,7 @@
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis sollicitudin eu magna id pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
           </p>
+          <div class="art-meta" id="img-meta"></div>
           <div class="modal-nav">
             <button type="button" id="img-prev"><i class="ri-arrow-left-line"></i></button>
             <div class="img-info" id="img-info">
@@ -423,6 +437,7 @@
           $('#img-modal').attr('alt', `${img.name}`);
           $('#pop-img').attr('href', `${origin}${image_details.original_path}/${img.filename}`);
           $('.modal-body p').html(img.description);
+          $('#img-meta').text([img.technique, img.year].filter(Boolean).join(', '));
           $('.modal-body h4').html(img.name);
           $('.modal-body .img-info').html(`${index + 1} of ${image_details.total_image}`);
           $('#img-modal')
@@ -619,6 +634,33 @@
 
   </script>
   <script>
+    // Teks profil mengikuti config/index.json
+    fetch('config/index.json').then(r => r.json()).then(d => {
+      const c = d.config, p = c.profile;
+      document.getElementById('tagline').textContent = p.tagline;
+      document.getElementById('services').replaceChildren(...p.services.map(s => Object.assign(document.createElement('li'), { textContent: s })));
+      document.getElementById('experience').textContent = p.experience;
+      document.getElementById('tools').textContent = 'Tools: ' + p.tools.join(', ');
+      const wa = c.links.find(l => l.type === 'whatsapp');
+      if (wa) document.getElementById('commission').href = wa.link + '?text=' + encodeURIComponent(p.commission_message);
+    });
+
+    // Tandai menu sesuai section yang sedang dilihat
+    function markActiveMenu() {
+      const sections = [...document.querySelectorAll('section[id]')];
+      let current = sections[0];
+      sections.forEach(s => { if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
+      document.querySelectorAll('.nav-item a').forEach(a => {
+        const on = a.getAttribute('href') === '#' + current.id;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', markActiveMenu, { passive: true });
+    window.addEventListener('load', markActiveMenu);
+    markActiveMenu();
+
     // Link sosmed di menu mengikuti config/index.json
     fetch('config/index.json').then(r => r.json()).then(d => d.config.links.forEach(l => {
       const a = document.querySelector(`.menu-sosmed [data-type="${l.type}"]`);
