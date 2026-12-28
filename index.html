@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Krafhic ArtFolio</title>
+  <meta name="description" content="Custom vector illustration by Kaka Rome (Krafhic): automotive art, characters, T-shirt graphics, posters and cover art.">
+  <meta property="og:title" content="Krafhic: Custom Vector Illustration">
+  <meta property="og:description" content="See the work and commission a custom illustration.">
+  <meta property="og:image" content="https://krafhic.github.io/assets/img/illustrations/13.jpeg">
+  <meta property="og:url" content="https://krafhic.github.io/">
   <link rel="preload" href="assets/css/SuperBrain-yYjL2.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="icon" type="image/x-icon" href="./assets/img/logo/logo-icon.ico">
 
@@ -11,6 +16,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/collection.css">
+  <link rel="stylesheet" href="assets/css/studio.css">
 
 </head>
 <body>
@@ -27,6 +33,7 @@
     <div class="nav-content" id="nav-content">
       <ul class="nav-menu" id="nav-menu">
         <li class="nav-item"><a href="illustration/">Illustration</a></li>
+        <li class="nav-item"><a href="project/">Project</a></li>
         <li class="nav-item"><a href="#about">About</a></li>
         <li class="nav-item"><a href="#contact">Contact</a></li>
       </ul>
@@ -39,11 +46,21 @@
   </nav>
 
   <section class="illustration-section" id="illustration">
-    <h1 class="display">Featured Works</h1>
+    <span class="status" hidden></span>
+    <h1 class="display" id="headline">Custom Vector Illustration</h1>
+    <p id="intro"></p>
+    <a class="collection-link" href="#contact">Commission Me</a>
     <p class="tagline" id="tagline">Vector Illustration &amp; Custom Artwork</p>
     <div class="home-gallery" id="home-gallery" aria-label="Featured artwork"></div>
     <a class="collection-link" href="illustration/">Explore all illustrations ↗</a>
     <p class="load-message" id="home-status" role="status"></p>
+  </section>
+
+  <section class="work-with" aria-label="Working together">
+    <div data-block hidden><h2>What you can order</h2><div class="cols" id="service-list"></div></div>
+    <div data-block hidden><h2>How it works</h2><ol class="cols" id="step-list"></ol></div>
+    <div data-block hidden><h2>Client words</h2><div class="cols" id="testimonial-list"></div></div>
+    <div data-block hidden><h2>Common questions</h2><div id="faq-list"></div></div>
   </section>
 
   <section class="about-section" id="about">
@@ -75,6 +92,7 @@
     <h1 class="display">Let's Work Together</h1>
     <div></div>
     <div class="contact-content">
+      <span class="status" hidden></span>
       <p>Have an illustration project in mind? Tell me a little about it.</p>
       <textarea name="message" id="message" aria-label="Project details" placeholder="Hi! I'm interested in commissioning an illustration. Here's what I have in mind..."></textarea>
       <button type="button" id="button-whatsapp"><i class="ri-whatsapp-line"></i> Continue to WhatsApp</button>
@@ -107,5 +125,6 @@
     <div class="made-by">Made by <a href="https://github.com/randy-ar" target="_blank" rel="noopener">randy-ar</a></div>
   </footer>
   <script type="module" src="assets/js/site.js"></script>
+  <script type="module" src="assets/js/studio.js"></script>
 </body>
 </html>
