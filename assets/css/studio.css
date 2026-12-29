@@ -43,3 +43,8 @@ ol.cols{padding-left:0;list-style-position:inside}
 .enter{position:absolute;z-index:3;right:calc(1.25rem + env(safe-area-inset-right,0px));bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:.5rem;min-height:52px;padding:0 1.75rem;border-radius:999px;background:var(--kuning);color:var(--text-color);font-weight:700;font-size:1.1rem;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45);cursor:pointer}
 .enter:hover,.enter:focus-visible{background:var(--light)}
 html:not(.gate) .enter{display:none}
+
+.to-cover{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 1.1rem;margin-bottom:1rem;border:2px solid currentColor;border-radius:999px;color:inherit;font-size:.9rem;font-weight:700;text-decoration:none}
+.to-cover:hover,.to-cover:focus-visible{background:var(--text-color);color:var(--light)}
+html:not(.gate) .to-cover{display:none}
+.over-cover .illustration-section{padding-top:1.25rem}
