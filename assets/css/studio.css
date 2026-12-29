@@ -101,3 +101,8 @@ html:not(.gate) .to-cover{display:none}
 html body .to-cover{position:absolute;top:1rem;left:var(--logo-x,1.5rem);width:44px;height:44px;min-height:0;margin:0;padding:0;justify-content:center;font-size:1.4rem;line-height:1}
 html:not(.gate) .to-cover{display:none}
 .nav-brand:not([href]){cursor:default}
+/* Back to cover on hover and press: white like the Explore button, dark arrow, no outline. */
+html body .to-cover:hover,
+html body .to-cover:focus-visible,
+html body .to-cover:active{background:var(--light);color:var(--text-color);border-color:transparent;outline:none}
+html body .to-cover span{display:block;translate:0 -3px}
