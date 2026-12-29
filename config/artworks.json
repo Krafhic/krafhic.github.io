@@ -2,343 +2,271 @@
   {
     "id": "red-cephalopoda",
     "title": "Red Cephalopoda",
-    "year": null,
     "categories": [
       "Fantasy"
     ],
     "description": "A red octopus wraps its arms around a brass diving helmet, turning the diver's gear into its own territory. Deep-sea greens set off the warm red and brass.",
-    "technique": "",
     "featured": true,
-    "cover": "assets/img/illustrations/1.jpeg",
+    "cover": "/assets/img/illustrations/1.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/1.jpeg",
+        "src": "/assets/img/illustrations/1.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "blue-gryphon",
     "title": "Blue Gryphon",
-    "year": null,
     "categories": [
       "Fantasy"
     ],
     "description": "A majestic blue-green gryphon clings to a sheer cliff face, its powerful claws gripping the rocky surface as it scans the horizon with fierce eyes.",
-    "technique": "",
     "featured": true,
-    "cover": "assets/img/illustrations/2.jpeg",
+    "cover": "/assets/img/illustrations/2.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/2.jpeg",
+        "src": "/assets/img/illustrations/2.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "broly",
     "title": "Broly",
-    "year": null,
     "categories": [
       "Character",
       "Fantasy"
     ],
     "description": "Broly: The Legendary Super Saiyan. Exudes raw power with his imposing figure, green hair and crackling aura set against a backdrop of chaotic energy waves.",
-    "technique": "",
+    "workType": "Fan art",
     "featured": false,
-    "cover": "assets/img/illustrations/3.jpeg",
+    "cover": "/assets/img/illustrations/3.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/3.jpeg",
+        "src": "/assets/img/illustrations/3.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "Fan art",
-    "client": ""
+    ]
   },
   {
     "id": "onset",
     "title": "Onset",
-    "year": null,
+    "year": 2024,
     "categories": [
       "Apparel"
     ],
     "description": "A red Chevrolet pickup framed by bold racing-style type and graphic stripes.",
-    "technique": "",
     "featured": true,
-    "cover": "assets/img/illustrations/4.jpeg",
+    "cover": "/assets/img/illustrations/4.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/4.jpeg",
+        "src": "/assets/img/illustrations/4.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "silverado-syndicate",
     "title": "Silverado Syndicate",
-    "year": null,
     "categories": [
       "Automotive"
     ],
     "description": "Clean design inspired by the white Silverado truck. The illustration reflects strength, precision and a modern edge, with a focus on bold, solid colour.",
-    "technique": "",
     "featured": true,
-    "cover": "assets/img/illustrations/5.jpeg",
+    "cover": "/assets/img/illustrations/5.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/5.jpeg",
+        "src": "/assets/img/illustrations/5.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "infiniti-g35",
     "title": "Infiniti G35",
-    "year": null,
     "categories": [
       "Automotive"
     ],
     "description": "An Infiniti G35 set against a Japanese backdrop of blooming sakura, with petals falling gently around the car. The red sun and mountain evoke the essence of Japan.",
-    "technique": "",
     "featured": true,
-    "cover": "assets/img/illustrations/6.jpeg",
+    "cover": "/assets/img/illustrations/6.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/6.jpeg",
+        "src": "/assets/img/illustrations/6.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "prestigefilm",
     "title": "Prestigefilm",
-    "year": null,
     "categories": [
       "Apparel"
     ],
-    "description": "",
-    "technique": "",
     "featured": true,
-    "cover": "assets/img/illustrations/7.jpeg",
+    "cover": "/assets/img/illustrations/7.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/7.jpeg",
+        "src": "/assets/img/illustrations/7.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "the-wire-daddy",
     "title": "The Wire Daddy",
-    "year": null,
     "categories": [
       "Apparel"
     ],
-    "description": "",
-    "technique": "",
     "featured": false,
-    "cover": "assets/img/illustrations/8.jpeg",
+    "cover": "/assets/img/illustrations/8.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/8.jpeg",
+        "src": "/assets/img/illustrations/8.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "the-shadow-swordsman",
     "title": "The Shadow Swordsman",
-    "year": null,
     "categories": [
       "Character",
       "Fantasy"
     ],
     "description": "The Shadow Swordsman cloaked in darkness, wields a crackling electric sword. His glowing eyes and flickering form command fear and raw power.",
-    "technique": "",
     "featured": false,
-    "cover": "assets/img/illustrations/9.jpeg",
+    "cover": "/assets/img/illustrations/9.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/9.jpeg",
+        "src": "/assets/img/illustrations/9.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "artwork-10",
     "title": "Artwork-10",
-    "year": null,
     "categories": [
       "Illustration"
     ],
-    "description": "",
-    "technique": "",
     "featured": false,
-    "cover": "assets/img/illustrations/10.jpeg",
+    "cover": "/assets/img/illustrations/10.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/10.jpeg",
+        "src": "/assets/img/illustrations/10.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "el-hellcat",
     "title": "El Hellcat",
-    "year": null,
     "categories": [
       "Automotive"
     ],
-    "description": "",
-    "technique": "",
     "featured": false,
-    "cover": "assets/img/illustrations/11.jpeg",
+    "cover": "/assets/img/illustrations/11.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/11.jpeg",
+        "src": "/assets/img/illustrations/11.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "artwork-12",
     "title": "Artwork-12",
-    "year": null,
     "categories": [
       "Illustration"
     ],
-    "description": "",
-    "technique": "",
     "featured": false,
-    "cover": "assets/img/illustrations/12.jpeg",
+    "cover": "/assets/img/illustrations/12.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/12.jpeg",
+        "src": "/assets/img/illustrations/12.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "vorrei",
     "title": "Vorrei",
-    "year": null,
     "categories": [
       "Cover Art"
     ],
     "description": "I illustrated this cover song for Italian singer Anna Turrei, who’s dropping her new single Vorrei. It’s set in Los Angeles, with its iconic beaches running along the beautiful city. The warm colors match the summer vibe of the song, set to release soon.",
-    "technique": "",
+    "workType": "Client work",
+    "client": "Anna Turrei",
     "featured": true,
-    "cover": "assets/img/illustrations/13.jpeg",
+    "cover": "/assets/img/illustrations/13.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/13.jpeg",
+        "src": "/assets/img/illustrations/13.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "Client work",
-    "client": "Anna Turrei"
+    ]
   },
   {
     "id": "retro-style",
     "title": "Retro Style",
-    "year": null,
     "categories": [
       "Apparel"
     ],
     "description": "I illustrated this clothing design with Retro Style.",
-    "technique": "",
     "featured": false,
-    "cover": "assets/img/illustrations/14.jpeg",
+    "cover": "/assets/img/illustrations/14.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/14.jpeg",
+        "src": "/assets/img/illustrations/14.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "artwork-15",
     "title": "Artwork-15",
-    "year": null,
     "categories": [
       "Illustration"
     ],
-    "description": "",
-    "technique": "",
     "featured": false,
-    "cover": "assets/img/illustrations/15.jpeg",
+    "cover": "/assets/img/illustrations/15.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/15.jpeg",
+        "src": "/assets/img/illustrations/15.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "atlanta-racing",
     "title": "Atlanta Racing",
-    "year": null,
     "categories": [
       "Automotive"
     ],
-    "description": "",
-    "technique": "",
     "featured": false,
-    "cover": "assets/img/illustrations/16.jpeg",
+    "cover": "/assets/img/illustrations/16.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/16.jpeg",
+        "src": "/assets/img/illustrations/16.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   },
   {
     "id": "el-camaro",
     "title": "El Camaro",
-    "year": null,
     "categories": [
       "Automotive"
     ],
-    "description": "",
-    "technique": "",
     "featured": true,
-    "cover": "assets/img/illustrations/17.jpeg",
+    "cover": "/assets/img/illustrations/17.jpeg",
     "slides": [
       {
-        "src": "assets/img/illustrations/17.jpeg",
+        "src": "/assets/img/illustrations/17.jpeg",
         "label": "Final artwork"
       }
-    ],
-    "workType": "",
-    "client": ""
+    ]
   }
 ]
