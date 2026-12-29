@@ -77,3 +77,12 @@ html:not(.gate) .to-cover{display:none}
   .diorama .cloud-2{display:block;top:17%;left:auto;right:0;opacity:.85}
   .cover .diorama .cloud-2 img{transform:scaleX(-1)}
 }
+/* Upright screens: clouds sit behind the rooftops, only their tops showing. Offsets follow the roofline. */
+@media (orientation:portrait){
+  .diorama{--base:-20px}
+  .diorama .cloud,.diorama .cloud-2{--w:160cqw;top:calc(100cqh - var(--base) - 124cqw);opacity:1}
+  .diorama .cloud-2{top:calc(100cqh - var(--base) - 133cqw)}
+}
+@media (orientation:portrait) and (max-width:640px){
+  .diorama{--base:80px}
+}
