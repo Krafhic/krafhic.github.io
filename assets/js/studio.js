@@ -43,6 +43,29 @@ function colorLens(cover) {
   requestAnimationFrame(frame);
 }
 
+// Layered scene: nearer layers travel further, following the pointer and drifting when idle.
+function diorama(cover) {
+  const scene = cover?.querySelector('.diorama');
+  if (!scene || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let x = 0, y = 0, tx = 0, ty = 0, last = -1e9;
+  const aim = e => {
+    const r = cover.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width * 2 - 1;
+    ty = (e.clientY - r.top) / r.height * 2 - 1;
+    last = performance.now();
+  };
+  ['pointermove', 'pointerdown'].forEach(n => cover.addEventListener(n, aim, {passive:true}));
+  const frame = now => {
+    requestAnimationFrame(frame);
+    if (!cover.clientHeight) return;
+    if (now - last > 2500) { tx = .8 * Math.sin(now / 2300); ty = .5 * Math.sin(now / 1700); }
+    x += (tx - x) * .06; y += (ty - y) * .06;
+    scene.style.setProperty('--mx', x.toFixed(4));
+    scene.style.setProperty('--my', y.toFixed(4));
+  };
+  requestAnimationFrame(frame);
+}
+
 read('config/studio.json').then(s => {
   const labels = {open:'Open for commissions', limited:'Limited slots, longer wait', closed:'Busy: commissions are closed for now'};
   document.querySelectorAll('.status').forEach(n => {
@@ -52,10 +75,15 @@ read('config/studio.json').then(s => {
   });
   if ($('cover-image')) {
     const url = v => new URL(v.replace(/^\//,''), base).href;
-    if (s.coverImage) $('cover-image').src = url(s.coverImage);
+    // An image chosen in the CMS replaces the layered diorama.
+    if (s.coverImage) {
+    $('cover-image').closest('picture').hidden = false;
+    $('cover-image').closest('.cover').querySelector('.diorama')?.remove();
+    $('cover-image').src = url(s.coverImage);
     if (s.coverImageMobile) $('cover-mobile').srcset = url(s.coverImageMobile);
     if (s.coverAlt) $('cover-image').alt = s.coverAlt;
     colorLens($('cover-image').closest('.cover'));
+    } else diorama($('cover-image').closest('.cover'));
   }
   if (s.about?.length) $('about-description')?.replaceChildren(...s.about.map(t => el('span','',t)));
   fill('service-list', s.services, v => {

@@ -80,3 +80,6 @@ section[id] { scroll-margin-top:90px; }
 /* Keep navigation in the document flow while scrolling. */
 .nav.sticky { position:sticky; }
 .nav.sticky + .illustration-section { padding-top:var(--space-medium); }
+
+/* The desktop menu box is taller than the navbar; only its links should catch clicks. */
+@media (min-width:641px) { .nav-content { pointer-events:none; } .nav-content a { pointer-events:auto; } }

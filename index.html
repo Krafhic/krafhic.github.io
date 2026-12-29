@@ -51,9 +51,16 @@
   </nav>
 
   <section class="cover" aria-label="Cover">
-    <picture>
+    <div class="diorama" role="img" aria-label="Illustration of a custom-liveried hatchback on a neon-lit night street">
+      <div class="layer sky"><img src="assets/img/cover/sky.webp" alt=""></div>
+      <div class="layer cloud"><img src="assets/img/cover/cloud.webp" alt=""></div>
+      <div class="layer road"><img src="assets/img/cover/road.webp" alt=""></div>
+      <div class="layer buildings"><img src="assets/img/cover/buildings.webp" alt=""></div>
+      <div class="layer car"><img src="assets/img/cover/car.webp" alt=""></div>
+    </div>
+    <picture hidden>
       <source id="cover-mobile" media="(orientation: portrait)">
-      <img id="cover-image" src="assets/img/illustrations/13.jpeg" alt="Artwork by Krafhic">
+      <img id="cover-image" alt="Artwork by Krafhic">
     </picture>
     <span class="status cover-status" hidden></span>
     <a class="enter" href="#illustration">Explore <span aria-hidden="true">→</span></a>
