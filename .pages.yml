@@ -139,8 +139,9 @@ content:
         options:
           values: [open, limited, closed]
       - { name: statusNote, label: Status Note, type: string }
-      - { name: headline, label: Home Headline, type: string }
-      - { name: intro, label: Home Intro, type: text }
+      - { name: coverImage, label: "Cover Image or GIF (landscape)", type: image }
+      - { name: coverImageMobile, label: "Cover for Phones (portrait)", type: image }
+      - { name: coverAlt, label: Cover Description, type: string }
       - { name: about, label: About Paragraphs, type: text, list: true }
       - name: services
         label: Services
