@@ -15,3 +15,13 @@ ol.cols{padding-left:0;list-style-position:inside}
 .project-story{max-width:760px;margin:0 auto;line-height:1.7}
 .project-story img{max-width:100%;display:block;margin:1.5rem auto}
 .project-story .collection-link{display:inline-block;margin-top:2rem}
+
+.cover{position:sticky;top:60px;z-index:0;height:calc(100vh - 60px);height:calc(100svh - 60px);overflow:hidden}
+.cover picture,.cover img{display:block;width:100%;height:100%}
+.cover img{object-fit:cover}
+.over-cover{position:relative;z-index:1;background:var(--kuning);box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+.over-cover .illustration-section{padding-top:3rem;scroll-margin-top:60px}
+.over-cover .illustration-section>.collection-link{margin-bottom:1rem}
+.faq-page{max-width:760px;margin:0 auto;text-align:center}
+.faq-page details{text-align:left;border-top:2px solid currentColor;padding:1rem 0;line-height:1.6}
+.faq-page summary{cursor:pointer;font-weight:700}

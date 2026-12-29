@@ -24,8 +24,12 @@ read('config/studio.json').then(s => {
     n.textContent = [labels[s.status], s.statusNote].filter(Boolean).join('. ');
     n.hidden = !n.textContent;
   });
-  if ($('headline') && s.headline) $('headline').textContent = s.headline;
-  if ($('intro')) $('intro').textContent = s.intro || '';
+  if ($('cover-image')) {
+    const url = v => new URL(v.replace(/^\//,''), base).href;
+    if (s.coverImage) $('cover-image').src = url(s.coverImage);
+    if (s.coverImageMobile) $('cover-mobile').srcset = url(s.coverImageMobile);
+    if (s.coverAlt) $('cover-image').alt = s.coverAlt;
+  }
   if (s.about?.length) $('about-description')?.replaceChildren(...s.about.map(t => el('span','',t)));
   fill('service-list', s.services, v => {
     const n = pair('article', v.name, v.description);
