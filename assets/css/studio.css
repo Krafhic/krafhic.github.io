@@ -70,7 +70,10 @@ html:not(.gate) .to-cover{display:none}
 @media (orientation:portrait) and (max-width:640px){
   .diorama .sky{bottom:86px}
 }
-/* Portrait screens see the top edge of the buildings, so fade it into the sky. */
+/* Upright screens: taller roofline and sky, plus a second cloud to the right. */
+.diorama .cloud-2{display:none}
 @media (orientation:portrait){
-  .cover .diorama .buildings img{-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
+  .cover .diorama .buildings img{position:absolute;left:0;bottom:0;height:112.5%;transform-origin:50% 82.22%}
+  .diorama .cloud-2{display:block;top:17%;left:auto;right:0;opacity:.85}
+  .cover .diorama .cloud-2 img{transform:scaleX(-1)}
 }
