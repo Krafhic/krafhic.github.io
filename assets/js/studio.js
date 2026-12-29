@@ -17,6 +17,32 @@ function fill(id, items, make) {
 }
 const pair = (tag, title, text) => { const n = el(tag); n.append(el('h3','',title), el('p','',text)); return n; };
 
+// Dim black-and-white cover; a lens of full colour follows the pointer and drifts when idle.
+function colorLens(cover) {
+  if (!cover || matchMedia('(prefers-reduced-motion: reduce)').matches || !CSS.supports('clip-path', 'circle(1px at 0 0)')) return;
+  const top = cover.querySelector('picture').cloneNode(true);
+  top.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  top.className = 'lens';
+  top.setAttribute('aria-hidden', 'true');
+  const ring = el('span', 'lens-ring');
+  cover.append(top, ring);
+  cover.classList.add('fx');
+  let x = cover.clientWidth / 2, y = cover.clientHeight / 2, tx = x, ty = y, last = -1e9;
+  const aim = e => { const r = cover.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; last = performance.now(); };
+  ['pointermove', 'pointerdown'].forEach(n => cover.addEventListener(n, aim, {passive:true}));
+  const frame = now => {
+    requestAnimationFrame(frame);
+    const w = cover.clientWidth, h = cover.clientHeight;
+    if (scrollY > h) return;
+    if (now - last > 2500) { tx = w * (.5 + .3 * Math.sin(now / 1900)); ty = h * (.5 + .22 * Math.sin(now / 1300)); }
+    x += (tx - x) * .12; y += (ty - y) * .12;
+    cover.style.setProperty('--x', x + 'px');
+    cover.style.setProperty('--y', y + 'px');
+    cover.style.setProperty('--r', Math.max(90, Math.min(w, h) * .27) + 'px');
+  };
+  requestAnimationFrame(frame);
+}
+
 read('config/studio.json').then(s => {
   const labels = {open:'Open for commissions', limited:'Limited slots, longer wait', closed:'Busy: commissions are closed for now'};
   document.querySelectorAll('.status').forEach(n => {
@@ -29,6 +55,7 @@ read('config/studio.json').then(s => {
     if (s.coverImage) $('cover-image').src = url(s.coverImage);
     if (s.coverImageMobile) $('cover-mobile').srcset = url(s.coverImageMobile);
     if (s.coverAlt) $('cover-image').alt = s.coverAlt;
+    colorLens($('cover-image').closest('.cover'));
   }
   if (s.about?.length) $('about-description')?.replaceChildren(...s.about.map(t => el('span','',t)));
   fill('service-list', s.services, v => {
@@ -74,3 +101,7 @@ if ($('project-list')) read('config/projects.json').then(data => {
   };
   show();
 }).catch(() => { $('project-list').textContent = 'Projects could not be loaded. Please try again later.'; });
+
+// The navbar is taller on wide screens, so size the cover from its real height.
+const bar = $('navbar');
+if (bar && $('cover-image')) new ResizeObserver(() => document.documentElement.style.setProperty('--nav-h', bar.offsetHeight + 'px')).observe(bar);
