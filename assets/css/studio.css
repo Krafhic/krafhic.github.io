@@ -33,3 +33,13 @@ ol.cols{padding-left:0;list-style-position:inside}
 .faq-page{max-width:1000px}
 .faq-page h2{margin:2.5rem 0 1rem}
 .faq-page .cols{text-align:left}
+
+/* Entry screen */
+.cover{position:relative;top:0}
+.gate:not(.entered) .over-cover{display:none}
+.gate.entered .cover{display:none}
+.gate .over-cover{box-shadow:none}
+.cover-status{position:absolute;z-index:3;top:1rem;left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:calc(100% - 2rem);text-align:center;background:var(--light);color:var(--text-color);pointer-events:none}
+.enter{position:absolute;z-index:3;right:calc(1.25rem + env(safe-area-inset-right,0px));bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:.5rem;min-height:52px;padding:0 1.75rem;border-radius:999px;background:var(--kuning);color:var(--text-color);font-weight:700;font-size:1.1rem;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45);cursor:pointer}
+.enter:hover,.enter:focus-visible{background:var(--light)}
+html:not(.gate) .enter{display:none}

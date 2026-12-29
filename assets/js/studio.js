@@ -33,7 +33,7 @@ function colorLens(cover) {
   const frame = now => {
     requestAnimationFrame(frame);
     const w = cover.clientWidth, h = cover.clientHeight;
-    if (scrollY > h) return;
+    if (!h || scrollY > h) return;
     if (now - last > 2500) { tx = w * (.5 + .3 * Math.sin(now / 1900)); ty = h * (.5 + .22 * Math.sin(now / 1300)); }
     x += (tx - x) * .12; y += (ty - y) * .12;
     cover.style.setProperty('--x', x + 'px');
@@ -105,3 +105,22 @@ if ($('project-list')) read('config/projects.json').then(data => {
 // The navbar is taller on wide screens, so size the cover from its real height.
 const bar = $('navbar');
 if (bar && $('cover-image')) new ResizeObserver(() => document.documentElement.style.setProperty('--nav-h', bar.offsetHeight + 'px')).observe(bar);
+
+// Switch between the cover (no #section) and the site.
+if (document.documentElement.classList.contains('gate')) {
+  const goTo = () => {
+    const id = location.hash.slice(1);
+    if (id && id !== 'illustration') $(id)?.scrollIntoView({behavior:'instant'});
+    else scrollTo({top:0, behavior:'instant'});
+  };
+  addEventListener('hashchange', () => {
+    document.documentElement.classList.toggle('entered', !!(location.hash || location.search));
+    goTo();
+  });
+  // A repeated click on the same link fires no hashchange, so scroll here.
+  addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); goTo(); }
+  });
+  if (location.hash) addEventListener('load', goTo);
+}

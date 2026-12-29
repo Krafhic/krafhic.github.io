@@ -18,10 +18,14 @@
   <link rel="stylesheet" href="assets/css/collection.css">
   <link rel="stylesheet" href="assets/css/studio.css">
 
+  <script>
+    document.documentElement.classList.add('gate');
+    document.documentElement.classList.toggle('entered', !!(location.hash || location.search));
+  </script>
 </head>
 <body>
   <nav class="nav" id="navbar">
-    <a class="nav-brand" href="./" aria-label="Krafhic home">
+    <a class="nav-brand" href="#illustration" aria-label="Krafhic home">
       <img src="assets/img/logo/logo.svg" alt="Logo">
     </a>
     <div id="menu-toggle">
@@ -51,6 +55,8 @@
       <source id="cover-mobile" media="(orientation: portrait)">
       <img id="cover-image" src="assets/img/illustrations/13.jpeg" alt="Artwork by Krafhic">
     </picture>
+    <span class="status cover-status" hidden></span>
+    <a class="enter" href="#illustration">Explore <span aria-hidden="true">→</span></a>
   </section>
 
   <div class="over-cover">
@@ -94,7 +100,6 @@
     <h1 class="display">Let's Work Together</h1>
     <div></div>
     <div class="contact-content">
-      <span class="status" hidden></span>
       <p>Have an illustration project in mind? Tell me a little about it.</p>
       <textarea name="message" id="message" aria-label="Project details" placeholder="Hi! I'm interested in commissioning an illustration. Here's what I have in mind..."></textarea>
       <button type="button" id="button-whatsapp"><i class="ri-whatsapp-line"></i> Continue to WhatsApp</button>
