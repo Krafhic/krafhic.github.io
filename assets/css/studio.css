@@ -106,3 +106,6 @@ html body .to-cover svg{display:block}
 /* The credit link stays ordinary text, not a button. */
 html body .made-by a[href*="github.com"],
 html body .made-by a[href*="github.com"]:is(:hover,:focus-visible,:active){display:inline;min-height:0;padding:0;border:0;border-radius:0;translate:none;box-shadow:none}
+/* While the cover shows, the page is locked: the cover fills exactly what is visible under the navbar. */
+html.gate:not(.entered), html.gate:not(.entered) body{overflow:hidden;height:100%;overscroll-behavior:none}
+html.gate:not(.entered) .cover{position:fixed;top:var(--nav-h,60px);right:0;bottom:0;left:0;height:auto;touch-action:none}
