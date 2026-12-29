@@ -132,7 +132,11 @@ if ($('project-list')) read('config/projects.json').then(data => {
 
 // The navbar is taller on wide screens, so size the cover from its real height.
 const bar = $('navbar');
-if (bar && $('cover-image')) new ResizeObserver(() => document.documentElement.style.setProperty('--nav-h', bar.offsetHeight + 'px')).observe(bar);
+if (bar && $('cover-image')) new ResizeObserver(() => {
+  const css = document.documentElement.style;
+  css.setProperty('--nav-h', bar.offsetHeight + 'px');
+  css.setProperty('--logo-x', bar.querySelector('.nav-brand').getBoundingClientRect().left + 'px');
+}).observe(bar);
 
 // Switch between the cover (no #section) and the site.
 if (document.documentElement.classList.contains('gate')) {
@@ -141,8 +145,16 @@ if (document.documentElement.classList.contains('gate')) {
     if (id && id !== 'illustration') $(id)?.scrollIntoView({behavior:'instant'});
     else scrollTo({top:0, behavior:'instant'});
   };
+  // The logo is not a link while the cover is showing.
+  const brand = document.querySelector('.nav-brand');
+  const syncLogo = () => {
+    if (document.documentElement.classList.contains('entered')) brand.setAttribute('href', '#illustration');
+    else brand.removeAttribute('href');
+  };
+  syncLogo();
   addEventListener('hashchange', () => {
     document.documentElement.classList.toggle('entered', !!(location.hash || location.search));
+    syncLogo();
     goTo();
   });
   // A repeated click on the same link fires no hashchange, so scroll here.

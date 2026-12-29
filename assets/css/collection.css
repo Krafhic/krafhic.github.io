@@ -83,3 +83,60 @@ section[id] { scroll-margin-top:90px; }
 
 /* The desktop menu box is taller than the navbar; only its links should catch clicks. */
 @media (min-width:641px) { .nav-content { pointer-events:none; } .nav-content a { pointer-events:auto; } }
+
+/* Buttons: one shared motion */
+html body #contact button,
+html body .commission,
+html body .collection-link,
+html body .enter,
+html body .to-cover,
+html body .back-link,
+html body .filter-button,
+html body .slide-arrow:not(:disabled),
+html body .slide-thumb,
+html body .made-by a {transition:translate .25s,box-shadow .25s,background-color .25s,color .25s;}
+@media (hover:hover){
+html body #contact button:hover,
+html body .commission:hover,
+html body .collection-link:hover,
+html body .enter:hover,
+html body .to-cover:hover,
+html body .back-link:hover,
+html body .filter-button:hover,
+html body .slide-arrow:not(:disabled):hover,
+html body .slide-thumb:hover,
+html body .made-by a:hover {translate:0 -4px;transform:none;box-shadow:0 6px 0 rgba(31,32,32,.3);}
+}
+html body #contact button:focus-visible,
+html body .commission:focus-visible,
+html body .collection-link:focus-visible,
+html body .enter:focus-visible,
+html body .to-cover:focus-visible,
+html body .back-link:focus-visible,
+html body .filter-button:focus-visible,
+html body .slide-arrow:not(:disabled):focus-visible,
+html body .slide-thumb:focus-visible,
+html body .made-by a:focus-visible {translate:0 -4px;transform:none;box-shadow:0 6px 0 rgba(31,32,32,.3);}
+html body #contact button:active,
+html body .commission:active,
+html body .collection-link:active,
+html body .enter:active,
+html body .to-cover:active,
+html body .back-link:active,
+html body .filter-button:active,
+html body .slide-arrow:not(:disabled):active,
+html body .slide-thumb:active,
+html body .made-by a:active {translate:0 -4px;transform:none;box-shadow:0 6px 0 rgba(31,32,32,.3);}
+@media (prefers-reduced-motion:reduce){
+html body #contact button,
+html body .commission,
+html body .collection-link,
+html body .enter,
+html body .to-cover,
+html body .back-link,
+html body .filter-button,
+html body .slide-arrow:not(:disabled),
+html body .slide-thumb,
+html body .made-by a {transition:none;}
+}
+.back-link,.made-by a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:2px solid currentColor;border-radius:40px;color:inherit;text-decoration:none}

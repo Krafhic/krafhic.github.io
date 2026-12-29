@@ -86,3 +86,18 @@ html:not(.gate) .to-cover{display:none}
 @media (orientation:portrait) and (max-width:640px){
   .diorama{--base:80px}
 }
+
+/* Status badge takes the colour of the status */
+.cover-status{display:inline-flex;align-items:center;justify-content:center;border-color:#fff}
+.cover-status::before{flex:none;width:12px;height:12px;border:2px solid #fff;box-sizing:content-box}
+.cover-status[data-state=open]{background:#15803d;color:#fff}
+.cover-status[data-state=open]::before{background:#4ade80}
+.cover-status[data-state=limited]{background:#f59e0b;color:#1f2020}
+.cover-status[data-state=limited]::before{background:#d97706}
+.cover-status[data-state=closed]{background:#b91c1c;color:#fff}
+.cover-status[data-state=closed]::before{background:#f87171}
+/* Back to cover: round arrow under the logo */
+.over-cover .illustration-section{position:relative;padding-top:4.75rem}
+html body .to-cover{position:absolute;top:1rem;left:var(--logo-x,1.5rem);width:44px;height:44px;min-height:0;margin:0;padding:0;justify-content:center;font-size:1.4rem;line-height:1}
+html:not(.gate) .to-cover{display:none}
+.nav-brand:not([href]){cursor:default}

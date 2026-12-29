@@ -233,3 +233,6 @@ read('config/artworks.json').then(data => {
   const status = $('home-status') || $('archive-status');
   if (status) status.textContent = 'Artwork could not be loaded. Please try again later.';
 });
+
+// Lets iOS show the pressed state of buttons.
+document.addEventListener('touchstart', () => {}, {passive:true});
