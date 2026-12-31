@@ -205,9 +205,8 @@ content:
       - { name: goal, label: Goal, type: text }
       - name: tools
         label: Tools Used
-        type: object
-        list: true
-        fields:
-          - { name: name, label: Tool Name, type: string }
-          - { name: icon, label: Tool Icon, type: image }
-      - { name: images, label: Project Photos (shown top to bottom), type: image, list: true }
+        type: select
+        options:
+          multiple: true
+          values: [Affinity Designer, Affinity Photo, Affinity Publisher, Canva, Procreate, Adobe Photoshop, Adobe Illustrator]
+      - { name: images, label: "Project Photos (drag to reorder)", type: image, options: { multiple: true, unique: true } }
