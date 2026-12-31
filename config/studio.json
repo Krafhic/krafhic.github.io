@@ -1,5 +1,6 @@
 {
-  "status": "limited",
+  "projectEmail": "karome.project@gmail.com",
+  "status": "open",
   "statusNote": "",
   "about": [
     "One day it's a car. Another day it's a creature, a character, or something I can't quite put a name to.",
@@ -61,6 +62,5 @@
       "answer": "The subject, where the artwork will be used, and your deadline."
     }
   ],
-  "testimonials": [],
-  "projectEmail": "karome.project@gmail.com"
+  "testimonials": []
 }
