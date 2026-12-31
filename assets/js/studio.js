@@ -1,3 +1,4 @@
+import {renderAlbum} from './album.js?v=1';
 const base = new URL('../../', import.meta.url);
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -52,30 +53,5 @@ if ($('project-list')) Promise.all([read('config/projects.json'), read('config/s
   }
   $('project-heading').hidden = true;
   document.title = p.title + ' — Krafhic';
-  box.className = 'project-story';
-  const back = el('a','back-link','← All projects'); back.href = './';
-  const head = el('header','story-head');
-  head.append(el('h1','',p.title), el('p','',[p.client, p.year].filter(Boolean).join(', ')));
-  const tools = (p.tools || []).filter(t => t.name);
-  if (tools.length) {
-    const ul = el('ul','tool-list'); ul.setAttribute('aria-label','Tools used');
-    ul.append(...tools.map(t => {
-      const li = el('li'); let icon;
-      if (t.icon) icon = picture(t.icon, '');
-      else { icon = el('span','',t.name.split(' ').map(w => w[0]).join('').slice(0,2)); icon.setAttribute('aria-hidden','true'); }
-      icon.classList.add('tool-icon');
-      li.append(icon, el('span','',t.name)); return li;
-    }));
-    head.append(ul);
-  }
-  for (const [key,label] of [['brief','Brief'],['concept','Concept'],['goal','Goal']])
-    if (p[key]) head.append(el('h2','',label), el('p','',p[key]));
-  const shots = el('div','story-shots');
-  shots.append(...(p.images || []).filter(Boolean).map((src,i) => picture(src, p.title + ', image ' + (i+1))));
-  const email = studio.projectEmail || 'karome.project@gmail.com';
-  const hire = el('section','story-hire');
-  const a = el('a','collection-link','Hire me for a project');
-  a.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Project inquiry: ' + p.title) + '&body=' + encodeURIComponent('Hi Kaka, I would like to discuss a project.\n\nWhat it is for:\nTimeline:\nBudget range:\n');
-  hire.append(el('h2','','Have a bigger project in mind?'), a, el('p','',email));
-  box.replaceChildren(back, head, shots, hire);
+  renderAlbum(box, p, studio.projectEmail || 'karome.project@gmail.com', picture);
 }).catch(() => { $('project-list').textContent = 'Projects could not be loaded. Please try again later.'; });
