@@ -69,6 +69,7 @@ body:not(.home-page){padding-top:var(--header-height)}
 /* Kontak di dalam menu HP */
 .site-header .menu-sosmed{display:none}
 @media(max-width:760px){
- .site-header .menu-sosmed{display:flex;position:static;transform:none;transition:none;justify-content:space-between;gap:8px;margin-top:10px;padding:14px 8px 0;border-top:1px solid #20222240}
+ .site-header .menu-sosmed{display:flex;position:static;transform:none;transition:none;justify-content:center;flex-wrap:wrap;gap:28px;margin-top:10px;padding:14px 8px 0;border-top:1px solid #20222240}
+ .site-header .nav-contact{display:none}
  .site-header .menu-sosmed a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 0;font-size:15px}
 }

@@ -14,7 +14,7 @@ document.querySelectorAll('.home-services li, #services li').forEach(label=>{
 });
 const clamp = x => Math.min(1,Math.max(0,x));
 const smooth = x => { x=clamp(x); return x*x*(3-2*x); };
-let scheduled=false, ready=false, mx=0, my=0, tx=0, ty=0, pointerFrame=0;
+let scheduled=false, ready=false, mx=0, my=0, tx=0, ty=0, pointerFrame=0, lastMove=-Infinity;
 const profession=document.querySelector('.home-profession');
 const visual=profession.querySelector('.profession-visual');
 const title=profession.querySelector('.profession-label').textContent;
@@ -84,28 +84,36 @@ function render() {
     guide:Math.max(0,Math.sin(clamp((p-.2)/.58)*Math.PI)),slash:Math.sin(wipe*Math.PI)*.92};
   Object.entries(values).forEach(([k,v])=>sequence.style.setProperty('--'+k,v.toFixed(4)));
   setReady(reduce?rect.bottom<innerHeight*.9:p>=.85);
+  startDiorama();
 }
 function schedule() {
   if (!scheduled) {scheduled=true;requestAnimationFrame(render);}
 }
-function animatePointer() {
-  mx+=(tx-mx)*.12;my+=(ty-my)*.12;
+// Diorama sampul: ikut kursor, lalu bergoyang pelan sendiri saat didiamkan atau di layar sentuh.
+function animatePointer(now) {
+  if (reduced.matches||ready) { pointerFrame=0; return; }
+  const idle=now-lastMove>1500;
+  const gx=idle?Math.sin(now/1300)*.85:tx;
+  const gy=idle?Math.sin(now/1900)*.6:ty;
+  const ease=idle?.04:.12;
+  mx+=(gx-mx)*ease;my+=(gy-my)*ease;
   sequence.style.setProperty('--mx',mx.toFixed(4));
   sequence.style.setProperty('--my',my.toFixed(4));
-  if (Math.abs(tx-mx)+Math.abs(ty-my)>.002&&!reduced.matches&&!ready)
-    pointerFrame=requestAnimationFrame(animatePointer);
-  else pointerFrame=0;
+  pointerFrame=requestAnimationFrame(animatePointer);
+}
+function startDiorama() {
+  if (!pointerFrame&&!reduced.matches&&!ready) pointerFrame=requestAnimationFrame(animatePointer);
 }
 stage.addEventListener('pointermove',e=>{
   if (reduced.matches||ready||e.pointerType==='touch') return;
   const r=stage.getBoundingClientRect();
   tx=clamp((e.clientX-r.left)/r.width)*2-1;
   ty=clamp((e.clientY-r.top)/r.height)*2-1;
-  if (!pointerFrame) pointerFrame=requestAnimationFrame(animatePointer);
+  lastMove=performance.now();
+  startDiorama();
 },{passive:true});
 stage.addEventListener('pointerleave',()=>{
-  tx=ty=0;
-  if (!pointerFrame&&!reduced.matches) pointerFrame=requestAnimationFrame(animatePointer);
+  lastMove=-Infinity;
 });
 window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('resize',schedule);
