@@ -1,4 +1,4 @@
-import {renderAlbum} from './album.js?v=3';
+import {renderAlbum} from './album.js?v=4';
 const base = new URL('../../', import.meta.url);
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {

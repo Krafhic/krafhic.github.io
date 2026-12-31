@@ -29,3 +29,12 @@
 .tool-bubble li span:not(.tool-mark){color:#fff4d9}
 .album-page main{padding:0;min-height:0}
 .album-page .footer{margin-top:32px}
+
+/* Warna tombol album */
+.album-rail .rail-items{background:var(--krafhic-secondary,#fff2d5)}
+.album-rail .rail-button{background:#ffbb33;color:#202222}
+.album-rail .rail-hire{background:#6038a5;color:#fff2d5}
+.album-rail .rail-toggle{background:var(--krafhic-secondary,#fff2d5)}
+.album-rail .rail-button:hover{filter:brightness(1.08)}
+.project-album .hire-pill{border:0;background:rgb(96 56 165/.72);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:opacity .45s,visibility .45s}
+.album-rail .rail-hire i{color:#fff2d5}

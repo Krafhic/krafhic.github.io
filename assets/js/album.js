@@ -14,7 +14,7 @@ export function renderAlbum(box, p, email, picture) {
   const shots = make('div', 'story-shots');
   shots.append(...(p.images || []).filter(Boolean).map((src, i) => picture(src, p.title + ', image ' + (i + 1))));
 
-  const hire = make('a', 'rail-button', {href:mail, 'aria-label':'Hire me by email', title:'Hire'});
+  const hire = make('a', 'rail-button rail-hire', {href:mail, 'aria-label':'Hire me by email', title:'Hire'});
   hire.append(icon('ri-mail-send-line'));
   const share = make('button', 'rail-button', {type:'button', 'aria-label':'Share this project', title:'Share'});
   share.append(icon('ri-share-forward-line'));
@@ -72,23 +72,9 @@ export function renderAlbum(box, p, email, picture) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 
   const pill = make('a', 'hire-pill', {href:mail});
-  pill.textContent = 'Hire me';
-  const ctx = make('canvas', '', {width:'1', height:'1'}).getContext('2d', {willReadFrequently:true});
-  const tint = () => {
-    const r = pill.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const img = document.elementsFromPoint(x, y).find(n => n.tagName === 'IMG' && shots.contains(n));
-    if (!img || !img.naturalWidth) return;
-    const b = img.getBoundingClientRect(), s = img.naturalWidth / b.width;
-    ctx.drawImage(img, (r.left - b.left) * s, (r.top - b.top) * s, r.width * s, r.height * s, 0, 0, 1, 1);
-    const [red, green, blue] = ctx.getImageData(0, 0, 1, 1).data;
-    pill.style.background = `rgb(${red} ${green} ${blue})`;
-    pill.style.color = .299 * red + .587 * green + .114 * blue > 140 ? '#111' : '#fff';
-  };
+  pill.textContent = 'Start a Project';
   let timer;
-  let tinted = 0;
   const wake = () => {
-    // Membaca warna gambar cukup beberapa kali per detik agar scroll tetap ringan.
-    if (performance.now() - tinted > 180) { tinted = performance.now(); tint(); }
     pill.classList.add('show');
     clearTimeout(timer);
     timer = setTimeout(() => {
