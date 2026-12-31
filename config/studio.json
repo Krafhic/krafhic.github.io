@@ -9,20 +9,26 @@
   ],
   "services": [
     {
-      "name": "Vector illustration",
-      "description": "Custom artwork of vehicles, characters or creatures, drawn as clean, scalable vectors.",
+      "name": "Merchandise Design",
+      "description": "Custom graphics for apparel and merchandise.",
       "delivery": "",
       "price": ""
     },
     {
-      "name": "T-shirt graphics",
-      "description": "Artwork composed for apparel, with type and layout.",
+      "name": "Poster Design",
+      "description": "Poster artwork and typography composed around your idea.",
       "delivery": "",
       "price": ""
     },
     {
-      "name": "Poster and cover art",
-      "description": "Posters and single or album covers built around your idea.",
+      "name": "Digital Illustration",
+      "description": "Detailed digital illustrations with a focus on vector artwork.",
+      "delivery": "",
+      "price": ""
+    },
+    {
+      "name": "Custom Artwork",
+      "description": "A tailored illustration for your creative project.",
       "delivery": "",
       "price": ""
     }
