@@ -2,14 +2,88 @@
   {
     "id": "vorrei",
     "title": "Vorrei",
-    "client": "Anna Turrei",
     "year": null,
-    "role": "Cover illustration",
     "published": true,
-    "cover": "assets/img/illustrations/13.jpeg",
-    "summary": "Cover artwork for Italian singer Anna Turrei's single Vorrei, set in Los Angeles with warm colours to match the summer mood of the song.",
-    "brief": "",
-    "process": [],
-    "result": ""
+    "cover": "/assets/img/illustrations/13.jpeg",
+    "brief": "Cover artwork for Anna Turrei's single Vorrei.",
+    "concept": "Los Angeles in warm colours.",
+    "goal": "Match the summer mood of the song.",
+    "tools": [
+      {
+        "name": "Affinity Designer",
+        "icon": ""
+      },
+      {
+        "name": "Canva",
+        "icon": ""
+      },
+      {
+        "name": "Procreate",
+        "icon": ""
+      }
+    ],
+    "images": [
+      "/assets/img/illustrations/13.jpeg"
+    ],
+    "client": "Anna Turrei"
+  },
+  {
+    "id": "sample-automotive",
+    "title": "Sample: Automotive Series",
+    "year": 2026,
+    "published": true,
+    "cover": "/assets/img/illustrations/6.jpeg",
+    "brief": "Sample text: describe the request here.",
+    "concept": "Sample text: explain the visual idea, colours and composition.",
+    "goal": "Sample text: explain what the artwork was made to achieve.",
+    "tools": [
+      {
+        "name": "Affinity Designer",
+        "icon": ""
+      },
+      {
+        "name": "Canva",
+        "icon": ""
+      },
+      {
+        "name": "Procreate",
+        "icon": ""
+      }
+    ],
+    "images": [
+      "/assets/img/illustrations/6.jpeg",
+      "/assets/img/illustrations/5.jpeg",
+      "/assets/img/illustrations/11.jpeg",
+      "/assets/img/illustrations/17.jpeg"
+    ]
+  },
+  {
+    "id": "sample-fantasy",
+    "title": "Sample: Fantasy Series",
+    "year": 2026,
+    "published": true,
+    "cover": "/assets/img/illustrations/2.jpeg",
+    "brief": "Sample text: describe the request here.",
+    "concept": "Sample text: explain the visual idea, colours and composition.",
+    "goal": "Sample text: explain what the artwork was made to achieve.",
+    "tools": [
+      {
+        "name": "Affinity Designer",
+        "icon": ""
+      },
+      {
+        "name": "Canva",
+        "icon": ""
+      },
+      {
+        "name": "Procreate",
+        "icon": ""
+      }
+    ],
+    "images": [
+      "/assets/img/illustrations/2.jpeg",
+      "/assets/img/illustrations/1.jpeg",
+      "/assets/img/illustrations/3.jpeg"
+    ]
   }
 ]

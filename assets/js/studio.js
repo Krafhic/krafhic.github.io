@@ -35,37 +35,47 @@ read('config/studio.json').then(s => {
   fill('testimonial-list', s.testimonials, v => { const q = el('blockquote'); q.append(el('p','',v.quote), el('footer','',v.name)); return q; });
 }).catch(() => {});
 
-if ($('project-list')) read('config/projects.json').then(data => {
+if ($('project-list')) Promise.all([read('config/projects.json'), read('config/studio.json').catch(() => ({}))]).then(([data, studio]) => {
+  const box = $('project-list');
   const list = (Array.isArray(data) ? data : []).filter(p => p.published && p.id && p.title);
-  const show = () => {
-    const p = list.find(x => x.id === new URL(location.href).searchParams.get('p'));
-    const box = $('project-list');
-    $('project-heading').hidden = !!p;
-    document.title = (p ? p.title : 'Projects') + ' — Krafhic';
-    if (!p) {
-      box.className = 'project-grid';
-      box.replaceChildren(...list.map(x => {
-        const a = el('a','project-card'); a.href = '?p=' + encodeURIComponent(x.id);
-        if (x.cover) a.append(picture(x.cover, x.title));
-        a.append(el('h2','',x.title), el('p','',[x.client, x.role, x.year].filter(Boolean).join(', ')));
-        return a;
-      }));
-      if (!list.length) box.append(el('p','','New project stories are on the way.'));
-      return;
-    }
-    box.className = 'project-story';
-    const back = el('a','back-link','← All projects'); back.href = './';
-    box.replaceChildren(back, el('h1','',p.title), el('p','fine',[p.client && 'Client: ' + p.client, p.role, p.year].filter(Boolean).join(', ')));
-    if (p.cover) box.append(picture(p.cover, p.title));
-    if (p.summary) box.append(el('p','',p.summary));
-    if (p.brief) box.append(el('h2','','The brief'), el('p','',p.brief));
-    const steps = (p.process || []).filter(s => s.title || s.text || s.image);
-    if (steps.length) box.append(el('h2','','How it was made'));
-    steps.forEach(s => { box.append(el('h3','',s.title), el('p','',s.text)); if (s.image) box.append(picture(s.image, s.title || p.title)); });
-    if (p.result) box.append(el('h2','','The result'), el('p','',p.result));
-    const cta = el('a','collection-link','Start a project like this'); cta.href = '../#contact';
-    box.append(cta);
-  };
-  show();
+  const p = list.find(x => x.id === new URL(location.href).searchParams.get('p'));
+  if (!p) {
+    box.className = 'project-grid';
+    box.replaceChildren(...list.map(x => {
+      const a = el('a','project-card'); a.href = '?p=' + encodeURIComponent(x.id);
+      if (x.cover) a.append(picture(x.cover, x.title));
+      a.append(el('h2','',x.title), el('p','',String(x.year || '')));
+      return a;
+    }));
+    if (!list.length) box.append(el('p','','New projects are on the way.'));
+    return;
+  }
+  $('project-heading').hidden = true;
+  document.title = p.title + ' — Krafhic';
+  box.className = 'project-story';
+  const back = el('a','back-link','← All projects'); back.href = './';
+  const head = el('header','story-head');
+  head.append(el('h1','',p.title), el('p','',[p.client, p.year].filter(Boolean).join(', ')));
+  const tools = (p.tools || []).filter(t => t.name);
+  if (tools.length) {
+    const ul = el('ul','tool-list'); ul.setAttribute('aria-label','Tools used');
+    ul.append(...tools.map(t => {
+      const li = el('li'); let icon;
+      if (t.icon) icon = picture(t.icon, '');
+      else { icon = el('span','',t.name.split(' ').map(w => w[0]).join('').slice(0,2)); icon.setAttribute('aria-hidden','true'); }
+      icon.classList.add('tool-icon');
+      li.append(icon, el('span','',t.name)); return li;
+    }));
+    head.append(ul);
+  }
+  for (const [key,label] of [['brief','Brief'],['concept','Concept'],['goal','Goal']])
+    if (p[key]) head.append(el('h2','',label), el('p','',p[key]));
+  const shots = el('div','story-shots');
+  shots.append(...(p.images || []).filter(Boolean).map((src,i) => picture(src, p.title + ', image ' + (i+1))));
+  const email = studio.projectEmail || 'karome.project@gmail.com';
+  const hire = el('section','story-hire');
+  const a = el('a','collection-link','Hire me for a project');
+  a.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Project inquiry: ' + p.title) + '&body=' + encodeURIComponent('Hi Kaka, I would like to discuss a project.\n\nWhat it is for:\nTimeline:\nBudget range:\n');
+  hire.append(el('h2','','Have a bigger project in mind?'), a, el('p','',email));
+  box.replaceChildren(back, head, shots, hire);
 }).catch(() => { $('project-list').textContent = 'Projects could not be loaded. Please try again later.'; });
-

@@ -112,3 +112,16 @@ html.gate:not(.entered) .cover{position:fixed;top:var(--nav-h,60px);right:0;bott
 @media (orientation:portrait){
   .cover .diorama .buildings img{transform:translate(-4.95%,-14.1%) scale(1.5)}
 }
+
+/* Project ala Behance */
+.project-story{max-width:960px}
+.story-head{max-width:680px;margin:1rem auto 2rem;text-align:center}
+.story-head h2{margin:1.5rem 0 .25rem}
+.tool-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding:0;margin:1rem 0}
+.tool-list li{display:flex;align-items:center;gap:.5rem;font-size:14px}
+.project-story .tool-list .tool-icon{width:40px;height:40px;margin:0;border-radius:9px;object-fit:contain;display:grid;place-items:center}
+.tool-list span.tool-icon{background:#202222;color:#fff4d9;font-weight:700}
+.story-shots{line-height:0}
+.project-story .story-shots img{display:block;width:100%;height:auto;margin:0}
+.story-hire{text-align:center;padding:2.5rem 0 1rem}
+.works-cta{text-align:center;margin:2.5rem 0 1rem}

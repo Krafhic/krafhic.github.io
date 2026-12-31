@@ -114,8 +114,7 @@ function openHomeWork(w, trigger) {
   const dialog = $('home-work-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return false;
   homeWorkTrigger = trigger;
-  const slides = (w.slides || []).filter(s => s.src).slice(0,5);
-  if (!slides.length) slides.push({src:w.cover,label:'Final artwork'});
+  const slides = [{src:w.cover,label:'Final artwork'}];
   let index = 0;
   const controls = dialog.querySelector('.home-work-controls');
   const prev = $('home-work-prev'), next = $('home-work-next');
@@ -187,54 +186,17 @@ function renderGrid() {
 function showDetail(w) {
   const detail = $('work-detail');
   detail.replaceChildren();
-  const back = el('a','back-link','← All illustrations');
+  const back = el('a','back-link','← All works');
   back.href = archiveUrl().href;
   back.addEventListener('click', e => {
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); history.pushState({}, '', archiveUrl()); route(); window.scrollTo(0,0);
   });
   detail.append(back);
-  const slides = (w.slides || []).filter(s => s.src).slice(0,5);
-  if (!slides.length) slides.push({src:w.cover,label:'Final artwork'});
   const layout = el('div','detail-layout');
-  const gallery = el('div','detail-gallery');
-  const stage = el('div','detail-stage');
-  const image = el('img');
-  stage.append(image);
-  const controls = el('div','slide-controls');
-  const prev = el('button','slide-arrow','←'), next = el('button','slide-arrow','→');
-  prev.type = next.type = 'button';
-  prev.setAttribute('aria-label','Previous slide'); next.setAttribute('aria-label','Next slide');
-  const counter = el('span','slide-count'); counter.setAttribute('aria-live','polite');
-  controls.append(prev,counter,next);
-  const thumbs = el('div','slide-thumbs');
-  const thumbButtons = slides.map((s,i) => {
-    const b = el('button','slide-thumb'); b.type = 'button';
-    const im = el('img'); im.src = url(s.src).href; im.alt = '';
-    b.append(im,el('span','',s.label || 'Slide ' + (i+1)));
-    b.addEventListener('click', () => setSlide(i));
-    return b;
-  });
-  function setSlide(i) {
-    slideIndex = Math.max(0, Math.min(slides.length - 1, i));
-    const s = slides[slideIndex];
-    image.src = url(s.src).href; image.alt = w.title + ' — ' + (s.label || 'Slide ' + (slideIndex+1));
-    counter.textContent = (slideIndex+1) + ' / ' + slides.length + ' · ' + (s.label || 'Slide');
-    prev.disabled = slideIndex === 0; next.disabled = slideIndex === slides.length-1;
-    thumbButtons.forEach((b,j) => b.setAttribute('aria-pressed',String(slideIndex === j)));
-  }
-  prev.addEventListener('click', () => setSlide(slideIndex-1));
-  next.addEventListener('click', () => setSlide(slideIndex+1));
-  thumbs.append(...thumbButtons);
-  let touchX;
-  stage.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, {passive:true});
-  stage.addEventListener('touchend', e => {
-    if (touchX == null) return;
-    const delta = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(delta) > 45) setSlide(slideIndex + (delta < 0 ? 1 : -1));
-    touchX = null;
-  }, {passive:true});
-  gallery.append(stage,controls,thumbs);
+  const gallery = el('div','detail-gallery'), stage = el('div','detail-stage'), image = el('img');
+  image.src = url(w.cover).href; image.alt = w.title;
+  stage.append(image); gallery.append(stage);
   const info = el('div','detail-info');
   info.append(el('p','eyebrow','KRAFHIC / ARTWORK'),el('h1','detail-title',w.title));
   info.append(el('p','detail-meta',[w.workType,w.client,...(w.categories || []),w.year,w.technique].filter(Boolean).join(' · ')));
@@ -243,12 +205,6 @@ function showDetail(w) {
   commission.href = contactUrl(w.id).href;
   info.append(commission);
   layout.append(gallery,info); detail.append(layout);
-  setSlide(0);
-  detail.onkeydown = e => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault(); setSlide(slideIndex + (e.key === 'ArrowRight' ? 1 : -1));
-    }
-  };
 }
 function route() {
   if (!$('archive-list')) return;
@@ -257,7 +213,7 @@ function route() {
   $('archive-list').hidden = !!w;
   $('work-detail').hidden = !w;
   $('archive-status').textContent = id && !w ? 'Artwork not found. Showing the collection.' : '';
-  document.title = w ? w.title + ' — Krafhic' : 'Illustration Archive — Krafhic';
+  document.title = w ? w.title + ' — Krafhic' : 'Works — Krafhic';
   if (w) showDetail(w); else renderGrid();
 }
 setupProfile();
@@ -265,18 +221,13 @@ read('config/artworks.json').then(data => {
   works = Array.isArray(data) ? data.filter(w => w.id && w.title && w.cover) : [];
   if ($('home-gallery')) {
     const featured = works.filter(w => w.featured).slice(0,8);
-    const more = $('home-more');
-    const showHomeWorks = expanded => {
-      $('home-gallery').replaceChildren(...(expanded ? works : featured).map(w => coverCard(w,true)));
-      if (more) {
-        more.setAttribute('aria-expanded',String(expanded));
-        more.textContent = expanded ? 'Show featured works' : 'View all works';
-      }
-    };
-    showHomeWorks(false);
-    if (more) {
-      more.hidden = works.length <= featured.length;
-      more.addEventListener('click', () => showHomeWorks(more.getAttribute('aria-expanded') !== 'true'));
+    $('home-gallery').replaceChildren(...featured.map(w => coverCard(w,true)));
+    // Datang dari halaman lain: tunggu galeri punya tinggi, baru gulir ke section tujuan.
+    const target = ['#about','#contact'].includes(location.hash) && $(location.hash.slice(1));
+    if (target) {
+      const images = [...$('home-gallery').querySelectorAll('img')];
+      images.forEach(i => { i.loading = 'eager'; });
+      Promise.all(images.map(i => i.decode().catch(() => {}))).then(() => target.scrollIntoView({behavior:'instant'}));
     }
     if (!featured.length) $('home-status').textContent = 'Explore the illustration archive for all works.';
     const id = new URL(location.href).searchParams.get('commission');
