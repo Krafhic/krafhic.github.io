@@ -140,3 +140,14 @@ html body .slide-thumb,
 html body .made-by a {transition:none;}
 }
 .back-link,.made-by a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:2px solid currentColor;border-radius:40px;color:inherit;text-decoration:none}
+
+/* An open phone menu locks the page behind it. */
+html:has(body.hide-scroll) { overflow:hidden; overscroll-behavior:none; }
+body.hide-scroll { overflow:visible; }   /* only the root locks, so the page keeps its place */
+body.hide-scroll .nav-content { overscroll-behavior:contain; }
+/* Phones: keep the navbar stuck to the top. overflow-x:hidden had turned body into a scroll box, which breaks sticky. */
+@media (max-width:640px) {
+  html body { overflow-x:clip !important; }
+  .nav { position:sticky; top:0; }
+  #about, #contact { scroll-margin-top:60px; }
+}

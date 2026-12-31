@@ -236,3 +236,12 @@ read('config/artworks.json').then(data => {
 
 // Lets iOS show the pressed state of buttons.
 document.addEventListener('touchstart', () => {}, {passive:true});
+
+// iOS Safari can still drag a page with hidden overflow, so block the gesture while the menu is open.
+document.addEventListener('touchmove', e => {
+  if (!toggle?.checked) return;
+  const box = e.target.closest?.('.nav-content');
+  if (!box || box.scrollHeight <= box.clientHeight) e.preventDefault();
+}, {passive:false});
+// Unlock if the screen becomes wide enough that the menu button disappears.
+matchMedia('(min-width:641px)').addEventListener('change', e => { if (e.matches) closeMenu(); });

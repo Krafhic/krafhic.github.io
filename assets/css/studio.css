@@ -72,7 +72,6 @@ html:not(.gate) .to-cover{display:none}
 }
 /* Upright screens: taller roofline and sky, with their own clouds. */
 @media (orientation:portrait){
-  .cover .diorama .buildings img{position:absolute;left:0;bottom:0;height:112.5%;transform-origin:50% 82.22%}
 }
 
 /* Status badge takes the colour of the status */
@@ -109,3 +108,7 @@ html body .made-by a[href*="github.com"]:is(:hover,:focus-visible,:active){displ
 /* While the cover shows, the page is locked: the cover fills exactly what is visible under the navbar. */
 html.gate:not(.entered), html.gate:not(.entered) body{overflow:hidden;height:100%;overscroll-behavior:none}
 html.gate:not(.entered) .cover{position:fixed;top:var(--nav-h,60px);right:0;bottom:0;left:0;height:auto;touch-action:none}
+/* The upright city art sits 3.3% right and 9.4% lower than the wide one; line it up (values x the 1.5 scale). */
+@media (orientation:portrait){
+  .cover .diorama .buildings img{transform:translate(-4.95%,-14.1%) scale(1.5)}
+}
