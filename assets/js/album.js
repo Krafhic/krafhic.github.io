@@ -35,7 +35,7 @@ export function renderAlbum(box, p, email, picture) {
   const toolsButton = make('button', 'rail-button rail-info', {type:'button', 'aria-label':'Software used', 'aria-describedby':'tool-bubble'});
   toolsButton.append(icon('ri-tools-line'));
   const bubble = make('ul', 'tool-bubble', {id:'tool-bubble', role:'tooltip'});
-  // Ikon diambil dari assets/img/tools/<nama-tool>.png; kalau belum ada, tampil inisialnya.
+  // Ikon diambil dari assets/img/tools/<nama-tool>.svg; kalau belum ada, tampil inisialnya.
   const names = (p.tools || []).map(t => typeof t === 'string' ? t : t.name).filter(Boolean);
   bubble.append(...names.map(toolName => {
     const li = make('li'), label = make('span');
@@ -43,7 +43,9 @@ export function renderAlbum(box, p, email, picture) {
     initials.textContent = toolName.split(' ').map(w => w[0]).join('').slice(0, 2);
     const logo = make('img', 'tool-mark', {alt:''});
     logo.onerror = () => logo.replaceWith(initials);
-    logo.src = new URL('../img/tools/' + toolName.toLowerCase().replace(/ /g, '-') + '.png', import.meta.url).href;
+    // Semua aplikasi Affinity memakai satu ikon yang sama.
+    const slug = /^affinity/i.test(toolName) ? 'affinity' : toolName.toLowerCase().replace(/ /g, '-');
+    logo.src = new URL('../img/tools/' + slug + '.svg', import.meta.url).href;
     label.textContent = toolName;
     li.append(logo, label); return li;
   }));

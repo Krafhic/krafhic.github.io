@@ -86,3 +86,5 @@ body:not(.home-page){padding-top:var(--header-height)}
 
 /* Badge baru tampil setelah status yang benar diketahui. */
 .site-header .header-status:not([data-state]){visibility:hidden}
+
+.site-header .menu-sosmed img{display:block;width:21px;height:21px}
