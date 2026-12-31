@@ -1,3 +1,4 @@
+import './menu-wave.js';
 const base = new URL('../../', import.meta.url);
 const url = path => new URL(path, base);
 const $ = id => document.getElementById(id);

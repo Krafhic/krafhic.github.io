@@ -1,12 +1,12 @@
 .album-page main{padding:var(--header-height,64px) 0 0;max-width:none}
-.album-page .footer{display:none}
+.album-page .footer{padding-bottom:96px}
 .project-album .story-shots{max-width:960px;margin:0 auto;line-height:0}
 .project-album .story-shots img{display:block;width:100%;height:auto;margin:0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .album-rail{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px}
-.rail-items{display:flex;flex-direction:column;gap:10px;padding:10px;background:#fff4d9;border-radius:16px;box-shadow:0 4px 12px #0003}
-.rail-button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:10px;background:#fff;color:#202222;font-size:22px;text-decoration:none;box-shadow:0 3px 6px #0003;cursor:pointer}
-.rail-button:hover{background:#ffbb33}
+.rail-items{display:flex;flex-direction:column;gap:10px;padding:10px;background:#ffbb33;border-radius:16px;box-shadow:0 4px 12px #0003}
+.rail-button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:10px;background:var(--krafhic-secondary,#fff2d5);color:#202222;font-size:22px;text-decoration:none;box-shadow:0 3px 6px #0003;cursor:pointer}
+.rail-button:hover{background:#fff}
 .rail-info{cursor:help}
 .rail-toggle{display:none}
 .rail-tools{position:relative}
@@ -27,3 +27,5 @@
  .album-rail.open .rail-items{opacity:1;visibility:visible;transform:none}
 }
 .tool-bubble li span:not(.tool-mark){color:#fff4d9}
+.album-page main{padding:0;min-height:0}
+.album-page .footer{margin-top:32px}

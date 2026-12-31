@@ -9,18 +9,9 @@
     "concept": "Los Angeles in warm colours.",
     "goal": "Match the summer mood of the song.",
     "tools": [
-      {
-        "name": "Affinity Designer",
-        "icon": ""
-      },
-      {
-        "name": "Canva",
-        "icon": ""
-      },
-      {
-        "name": "Procreate",
-        "icon": ""
-      }
+      "Affinity Designer",
+      "Canva",
+      "Procreate"
     ],
     "images": [
       "/assets/img/illustrations/13.jpeg"
@@ -37,18 +28,9 @@
     "concept": "Sample text: explain the visual idea, colours and composition.",
     "goal": "Sample text: explain what the artwork was made to achieve.",
     "tools": [
-      {
-        "name": "Affinity Designer",
-        "icon": ""
-      },
-      {
-        "name": "Canva",
-        "icon": ""
-      },
-      {
-        "name": "Procreate",
-        "icon": ""
-      }
+      "Affinity Designer",
+      "Canva",
+      "Procreate"
     ],
     "images": [
       "/assets/img/illustrations/6.jpeg",
@@ -67,18 +49,9 @@
     "concept": "Sample text: explain the visual idea, colours and composition.",
     "goal": "Sample text: explain what the artwork was made to achieve.",
     "tools": [
-      {
-        "name": "Affinity Designer",
-        "icon": ""
-      },
-      {
-        "name": "Canva",
-        "icon": ""
-      },
-      {
-        "name": "Procreate",
-        "icon": ""
-      }
+      "Affinity Designer",
+      "Canva",
+      "Procreate"
     ],
     "images": [
       "/assets/img/illustrations/2.jpeg",

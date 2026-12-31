@@ -35,14 +35,17 @@ export function renderAlbum(box, p, email, picture) {
   const toolsButton = make('button', 'rail-button rail-info', {type:'button', 'aria-label':'Software used', 'aria-describedby':'tool-bubble'});
   toolsButton.append(icon('ri-tools-line'));
   const bubble = make('ul', 'tool-bubble', {id:'tool-bubble', role:'tooltip'});
-  bubble.append(...(p.tools || []).filter(t => t.name).map(t => {
-    const li = make('li'), name = make('span');
-    let mark;
-    if (t.icon) mark = picture(t.icon, '');
-    else { mark = make('span', '', {'aria-hidden':'true'}); mark.textContent = t.name.split(' ').map(w => w[0]).join('').slice(0, 2); }
-    mark.classList.add('tool-mark');
-    name.textContent = t.name;
-    li.append(mark, name); return li;
+  // Ikon diambil dari assets/img/tools/<nama-tool>.png; kalau belum ada, tampil inisialnya.
+  const names = (p.tools || []).map(t => typeof t === 'string' ? t : t.name).filter(Boolean);
+  bubble.append(...names.map(toolName => {
+    const li = make('li'), label = make('span');
+    const initials = make('span', 'tool-mark', {'aria-hidden':'true'});
+    initials.textContent = toolName.split(' ').map(w => w[0]).join('').slice(0, 2);
+    const logo = make('img', 'tool-mark', {alt:''});
+    logo.onerror = () => logo.replaceWith(initials);
+    logo.src = new URL('../img/tools/' + toolName.toLowerCase().replace(/ /g, '-') + '.png', import.meta.url).href;
+    label.textContent = toolName;
+    li.append(logo, label); return li;
   }));
   tools.append(toolsButton, bubble);
   tools.hidden = !bubble.children.length;

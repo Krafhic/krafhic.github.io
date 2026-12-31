@@ -73,3 +73,13 @@ body:not(.home-page){padding-top:var(--header-height)}
  .site-header .nav-contact{display:none}
  .site-header .menu-sosmed a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 0;font-size:15px}
 }
+
+/* Menu HP: gelombang air, teks rata tengah, ikon sosial */
+@media(max-width:760px){
+ .site-header .nav-content,.site-header .nav-content.nav-show{animation:none!important;transition:none!important;box-shadow:none}
+ .site-header .nav-content.wave-closing{display:block;pointer-events:none}
+ .site-header .nav-menu{align-items:center;text-align:center}
+ .site-header .nav-faq{order:2}
+ .site-header .menu-sosmed{gap:36px}
+ .site-header .menu-sosmed a{justify-content:center;width:48px;height:48px;padding:0;font-size:24px}
+}
