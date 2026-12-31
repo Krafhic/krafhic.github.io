@@ -30,7 +30,7 @@ toggle?.addEventListener('change', () => {
   $('nav-menu')?.classList.add('nav-menu-show');
   document.body.classList.add('hide-scroll');
 });
-document.querySelectorAll('.nav-menu a').forEach(a => a.addEventListener('click', closeMenu));
+document.querySelectorAll('.nav-menu a, .menu-sosmed a').forEach(a => a.addEventListener('click', closeMenu));
 window.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 function markNav() {
   if (!document.body.classList.contains('home-page')) return;
