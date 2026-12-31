@@ -1,0 +1,135 @@
+import './header.js?v=2';
+const root = document.documentElement;
+const sequence = document.querySelector('.home-sequence');
+const stage = document.querySelector('.home-stage');
+const identity = document.querySelector('.home-identity');
+const nav = document.querySelector('.site-header .nav-content');
+const menu = document.querySelector('#menu-toggle input');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.home-services li, #services li').forEach(label=>{
+  const tilt=(Math.random()<.5?-1:1)*(0.8+Math.random()*2.2);
+  label.style.setProperty('--tilt',tilt.toFixed(2)+'deg');
+  label.style.setProperty('--drift',((Math.random()*8)-4).toFixed(2)+'px');
+  label.style.setProperty('--delay',(-Math.random()*5).toFixed(2)+'s');
+});
+const clamp = x => Math.min(1,Math.max(0,x));
+const smooth = x => { x=clamp(x); return x*x*(3-2*x); };
+let scheduled=false, ready=false, mx=0, my=0, tx=0, ty=0, pointerFrame=0;
+const profession=document.querySelector('.home-profession');
+const visual=profession.querySelector('.profession-visual');
+const title=profession.querySelector('.profession-label').textContent;
+let scrambleFrame=0;
+function stopScramble() {
+  cancelAnimationFrame(scrambleFrame);
+  scrambleFrame=0;
+  profession.classList.remove('is-scrambling');
+  visual.replaceChildren();
+}
+function scrambleTitle() {
+  stopScramble();
+  if (reduced.matches) return;
+  const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const cells=Array.from(title,letter=>{
+    const cell=document.createElement('span');
+    cell.className='scramble-char';
+    cell.dataset.final=letter===' ' ? '\u00a0' : letter;
+    const ink=document.createElement('span');
+    ink.textContent=cell.dataset.final;
+    cell.append(ink);
+    visual.append(cell);
+    return {cell,ink,letter};
+  });
+  profession.classList.add('is-scrambling');
+  let start=0,lastChange=-1;
+  function tick(now) {
+    if (!start) start=now;
+    const elapsed=now-start;
+    const step=Math.floor(elapsed/45);
+    cells.forEach(({cell,ink,letter},i)=>{
+      const locked=elapsed>=360+i*32;
+      cell.classList.toggle('is-changing',!locked&&letter!==' ');
+      if (locked||letter===' ') ink.textContent=cell.dataset.final;
+      else if (step!==lastChange) ink.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+    });
+    lastChange=step;
+    if (elapsed>=360+cells.length*32) stopScramble();
+    else scrambleFrame=requestAnimationFrame(tick);
+  }
+  scrambleFrame=requestAnimationFrame(tick);
+}
+function setReady(value) {
+  if (ready === value) return;
+  ready=value;
+  if (value) scrambleTitle();
+  else stopScramble();
+  document.body.classList.toggle('nav-ready',value);
+  identity.inert=!value;
+  identity.setAttribute('aria-hidden',String(!value));
+  nav.inert=!value;
+  if (menu) menu.disabled=!value;
+  if (!value && menu?.checked) {
+    menu.checked=false;
+    menu.dispatchEvent(new Event('change'));
+  }
+}
+function render() {
+  scheduled=false;
+  const reduce=reduced.matches;
+  document.body.classList.toggle('reduced',reduce);
+  const rect=sequence.getBoundingClientRect();
+  const distance=Math.max(1,sequence.offsetHeight-innerHeight);
+  const p=reduce?0:clamp(-rect.top/distance);
+  const wipe=smooth((p-.17)/.56), intro=smooth((p-.46)/.39);
+  const values={wipe,intro,shift:smooth(p/.65),outline:1-smooth((p-.65)/.25),
+    guide:Math.max(0,Math.sin(clamp((p-.2)/.58)*Math.PI)),slash:Math.sin(wipe*Math.PI)*.92};
+  Object.entries(values).forEach(([k,v])=>sequence.style.setProperty('--'+k,v.toFixed(4)));
+  setReady(reduce?rect.bottom<innerHeight*.9:p>=.85);
+}
+function schedule() {
+  if (!scheduled) {scheduled=true;requestAnimationFrame(render);}
+}
+function animatePointer() {
+  mx+=(tx-mx)*.12;my+=(ty-my)*.12;
+  sequence.style.setProperty('--mx',mx.toFixed(4));
+  sequence.style.setProperty('--my',my.toFixed(4));
+  if (Math.abs(tx-mx)+Math.abs(ty-my)>.002&&!reduced.matches&&!ready)
+    pointerFrame=requestAnimationFrame(animatePointer);
+  else pointerFrame=0;
+}
+stage.addEventListener('pointermove',e=>{
+  if (reduced.matches||ready||e.pointerType==='touch') return;
+  const r=stage.getBoundingClientRect();
+  tx=clamp((e.clientX-r.left)/r.width)*2-1;
+  ty=clamp((e.clientY-r.top)/r.height)*2-1;
+  if (!pointerFrame) pointerFrame=requestAnimationFrame(animatePointer);
+},{passive:true});
+stage.addEventListener('pointerleave',()=>{
+  tx=ty=0;
+  if (!pointerFrame&&!reduced.matches) pointerFrame=requestAnimationFrame(animatePointer);
+});
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+reduced.addEventListener('change',()=>{if(reduced.matches) stopScramble(); schedule();});
+render();
+
+// Keep the optional cover image configured in the studio settings available.
+const base = new URL('../../',import.meta.url);
+fetch(new URL('config/studio.json',base),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(settings=>{
+  if (!settings?.coverImage) return;
+  const scene=document.querySelector('.home-scene');
+  const picture=document.createElement('picture');
+  if (settings.coverImageMobile) {
+    const source=document.createElement('source');
+    source.media='(orientation: portrait)';
+    source.srcset=new URL(settings.coverImageMobile.replace(/^\//,''),base).href;
+    picture.append(source);
+  }
+  const image=document.createElement('img');
+  image.src=new URL(settings.coverImage.replace(/^\//,''),base).href;
+  image.alt=settings.coverAlt||'Artwork by Krafhic';
+  picture.append(image);
+  scene.removeAttribute('role');
+  scene.removeAttribute('aria-label');
+  scene.classList.add('custom-cover');
+  scene.replaceChildren(picture);
+}).catch(()=>{});

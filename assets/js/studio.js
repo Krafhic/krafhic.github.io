@@ -17,55 +17,6 @@ function fill(id, items, make) {
 }
 const pair = (tag, title, text) => { const n = el(tag); n.append(el('h3','',title), el('p','',text)); return n; };
 
-// Dim black-and-white cover; a lens of full colour follows the pointer and drifts when idle.
-function colorLens(cover) {
-  if (!cover || matchMedia('(prefers-reduced-motion: reduce)').matches || !CSS.supports('clip-path', 'circle(1px at 0 0)')) return;
-  const top = cover.querySelector('picture').cloneNode(true);
-  top.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-  top.className = 'lens';
-  top.setAttribute('aria-hidden', 'true');
-  const ring = el('span', 'lens-ring');
-  cover.append(top, ring);
-  cover.classList.add('fx');
-  let x = cover.clientWidth / 2, y = cover.clientHeight / 2, tx = x, ty = y, last = -1e9;
-  const aim = e => { const r = cover.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; last = performance.now(); };
-  ['pointermove', 'pointerdown'].forEach(n => cover.addEventListener(n, aim, {passive:true}));
-  const frame = now => {
-    requestAnimationFrame(frame);
-    const w = cover.clientWidth, h = cover.clientHeight;
-    if (!h || scrollY > h) return;
-    if (now - last > 2500) { tx = w * (.5 + .3 * Math.sin(now / 1900)); ty = h * (.5 + .22 * Math.sin(now / 1300)); }
-    x += (tx - x) * .12; y += (ty - y) * .12;
-    cover.style.setProperty('--x', x + 'px');
-    cover.style.setProperty('--y', y + 'px');
-    cover.style.setProperty('--r', Math.max(90, Math.min(w, h) * .27) + 'px');
-  };
-  requestAnimationFrame(frame);
-}
-
-// Layered scene: nearer layers travel further, following the pointer and drifting when idle.
-function diorama(cover) {
-  const scene = cover?.querySelector('.diorama');
-  if (!scene || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let x = 0, y = 0, tx = 0, ty = 0, last = -1e9;
-  const aim = e => {
-    const r = cover.getBoundingClientRect();
-    tx = (e.clientX - r.left) / r.width * 2 - 1;
-    ty = (e.clientY - r.top) / r.height * 2 - 1;
-    last = performance.now();
-  };
-  ['pointermove', 'pointerdown'].forEach(n => cover.addEventListener(n, aim, {passive:true}));
-  const frame = now => {
-    requestAnimationFrame(frame);
-    if (!cover.clientHeight) return;
-    if (now - last > 2500) { tx = .8 * Math.sin(now / 2300); ty = .5 * Math.sin(now / 1700); }
-    x += (tx - x) * .06; y += (ty - y) * .06;
-    scene.style.setProperty('--mx', x.toFixed(4));
-    scene.style.setProperty('--my', y.toFixed(4));
-  };
-  requestAnimationFrame(frame);
-}
-
 read('config/studio.json').then(s => {
   const labels = {open:'Open for commissions', limited:'Limited slots, longer wait', closed:'Busy: commissions are closed for now'};
   document.querySelectorAll('.status').forEach(n => {
@@ -73,18 +24,6 @@ read('config/studio.json').then(s => {
     n.textContent = [labels[s.status], s.statusNote].filter(Boolean).join('. ');
     n.hidden = !n.textContent;
   });
-  if ($('cover-image')) {
-    const url = v => new URL(v.replace(/^\//,''), base).href;
-    // An image chosen in the CMS replaces the layered diorama.
-    if (s.coverImage) {
-    $('cover-image').closest('picture').hidden = false;
-    $('cover-image').closest('.cover').querySelector('.diorama')?.remove();
-    $('cover-image').src = url(s.coverImage);
-    if (s.coverImageMobile) $('cover-mobile').srcset = url(s.coverImageMobile);
-    if (s.coverAlt) $('cover-image').alt = s.coverAlt;
-    colorLens($('cover-image').closest('.cover'));
-    } else diorama($('cover-image').closest('.cover'));
-  }
   if (s.about?.length) $('about-description')?.replaceChildren(...s.about.map(t => el('span','',t)));
   fill('service-list', s.services, v => {
     const n = pair('article', v.name, v.description);
@@ -130,37 +69,3 @@ if ($('project-list')) read('config/projects.json').then(data => {
   show();
 }).catch(() => { $('project-list').textContent = 'Projects could not be loaded. Please try again later.'; });
 
-// The navbar is taller on wide screens, so size the cover from its real height.
-const bar = $('navbar');
-if (bar && $('cover-image')) new ResizeObserver(() => {
-  const css = document.documentElement.style;
-  css.setProperty('--nav-h', bar.offsetHeight + 'px');
-  css.setProperty('--logo-x', bar.querySelector('.nav-brand').getBoundingClientRect().left + 'px');
-}).observe(bar);
-
-// Switch between the cover (no #section) and the site.
-if (document.documentElement.classList.contains('gate')) {
-  const goTo = () => {
-    const id = location.hash.slice(1);
-    if (id && id !== 'illustration') $(id)?.scrollIntoView({behavior:'instant'});
-    else scrollTo({top:0, behavior:'instant'});
-  };
-  // The logo is not a link while the cover is showing.
-  const brand = document.querySelector('.nav-brand');
-  const syncLogo = () => {
-    if (document.documentElement.classList.contains('entered')) brand.setAttribute('href', '#illustration');
-    else brand.removeAttribute('href');
-  };
-  syncLogo();
-  addEventListener('hashchange', () => {
-    document.documentElement.classList.toggle('entered', !!(location.hash || location.search));
-    syncLogo();
-    goTo();
-  });
-  // A repeated click on the same link fires no hashchange, so scroll here.
-  addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); goTo(); }
-  });
-  if (location.hash) addEventListener('load', goTo);
-}

@@ -10,7 +10,7 @@ const el = (tag, cls, text) => {
 const archiveUrl = () => url('illustration/');
 const workUrl = id => { const u = archiveUrl(); u.searchParams.set('work', id); return u; };
 const contactUrl = id => {
-  const u = url('index.html');
+  const u = url('./');
   if (id) u.searchParams.set('commission', id);
   u.hash = 'contact';
   return u;
@@ -33,10 +33,9 @@ toggle?.addEventListener('change', () => {
 document.querySelectorAll('.nav-menu a').forEach(a => a.addEventListener('click', closeMenu));
 window.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 function markNav() {
-  nav?.classList.toggle('sticky', window.scrollY > 4);
-  if ($('archive-list')) return;
+  if (!document.body.classList.contains('home-page')) return;
   const sections = ['illustration', 'about', 'contact'].map($).filter(Boolean);
-  let current = sections[0];
+  let current = null;
   sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) current = s; });
   document.querySelectorAll('.nav-menu a').forEach(a => {
     const active = a.getAttribute('href') === '#' + current?.id;
@@ -50,7 +49,7 @@ markNav();
 if ($('current-year')) $('current-year').textContent = new Date().getFullYear();
 
 async function read(path) {
-  const response = await fetch(url(path));
+  const response = await fetch(url(path), {cache:'no-cache'});
   if (!response.ok) throw new Error('Could not load ' + path);
   return response.json();
 }
@@ -94,7 +93,14 @@ function coverCard(w, home = false) {
   const imgWrap = el('div','card-image');
   imgWrap.append(image);
   a.append(imgWrap);
-  if (home) a.append(el('span','home-card-label',w.title + ' ↗'));
+  if (home) {
+    a.append(el('span','home-card-label',w.title));
+    a.addEventListener('click', e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!openHomeWork(w,a)) return;
+      e.preventDefault();
+    });
+  }
   else {
     const info = el('div','card-info');
     info.append(el('h2','',w.title));
@@ -102,6 +108,47 @@ function coverCard(w, home = false) {
     a.append(info);
   }
   return a;
+}
+let homeWorkTrigger = null;
+function openHomeWork(w, trigger) {
+  const dialog = $('home-work-dialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return false;
+  homeWorkTrigger = trigger;
+  const slides = (w.slides || []).filter(s => s.src).slice(0,5);
+  if (!slides.length) slides.push({src:w.cover,label:'Final artwork'});
+  let index = 0;
+  const controls = dialog.querySelector('.home-work-controls');
+  const prev = $('home-work-prev'), next = $('home-work-next');
+  const show = i => {
+    index = Math.max(0,Math.min(slides.length-1,i));
+    const slide = slides[index];
+    $('home-work-image').src = url(slide.src).href;
+    $('home-work-image').alt = w.title + ' — ' + (slide.label || 'Artwork');
+    $('home-work-count').textContent = (index+1) + ' / ' + slides.length;
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length-1;
+  };
+  controls.hidden = slides.length < 2;
+  prev.onclick = () => show(index-1);
+  next.onclick = () => show(index+1);
+  $('home-work-title').textContent = w.title;
+  $('home-work-meta').textContent = [w.workType,w.client,...(w.categories || []),w.year].filter(Boolean).join(' · ');
+  $('home-work-description').textContent = w.description || '';
+  $('home-work-commission').onclick = () => {
+    const message = $('message');
+    if (message && !message.value.trim()) message.value = 'Hi Kaka, I’m interested in a custom illustration inspired by ' + w.title + '. Here are my project details: ';
+    dialog.close();
+  };
+  show(0);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  return true;
+}
+const homeDialog = $('home-work-dialog');
+if (homeDialog) {
+  homeDialog.querySelector('.home-work-close').addEventListener('click',()=>homeDialog.close());
+  homeDialog.addEventListener('click',e=>{ if(e.target === homeDialog) homeDialog.close(); });
+  homeDialog.addEventListener('close',()=>{homeWorkTrigger?.focus({preventScroll:true});homeWorkTrigger=null;});
 }
 let works = [], category = 'All', slideIndex = 0;
 const allCategories = () => [...new Set(works.flatMap(w => w.categories || []))].sort();
@@ -218,7 +265,19 @@ read('config/artworks.json').then(data => {
   works = Array.isArray(data) ? data.filter(w => w.id && w.title && w.cover) : [];
   if ($('home-gallery')) {
     const featured = works.filter(w => w.featured).slice(0,8);
-    $('home-gallery').replaceChildren(...featured.map(w => coverCard(w,true)));
+    const more = $('home-more');
+    const showHomeWorks = expanded => {
+      $('home-gallery').replaceChildren(...(expanded ? works : featured).map(w => coverCard(w,true)));
+      if (more) {
+        more.setAttribute('aria-expanded',String(expanded));
+        more.textContent = expanded ? 'Show featured works' : 'View all works';
+      }
+    };
+    showHomeWorks(false);
+    if (more) {
+      more.hidden = works.length <= featured.length;
+      more.addEventListener('click', () => showHomeWorks(more.getAttribute('aria-expanded') !== 'true'));
+    }
     if (!featured.length) $('home-status').textContent = 'Explore the illustration archive for all works.';
     const id = new URL(location.href).searchParams.get('commission');
     const w = works.find(x => x.id === id);
@@ -244,4 +303,4 @@ document.addEventListener('touchmove', e => {
   if (!box || box.scrollHeight <= box.clientHeight) e.preventDefault();
 }, {passive:false});
 // Unlock if the screen becomes wide enough that the menu button disappears.
-matchMedia('(min-width:641px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
+matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
