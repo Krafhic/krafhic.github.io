@@ -2,21 +2,18 @@
   {
     "id": "vorrei",
     "title": "Vorrei",
-    "year": null,
+    "client": "Anna Turrei",
     "published": true,
     "cover": "/assets/img/illustrations/13.jpeg",
     "brief": "Cover artwork for Anna Turrei's single Vorrei.",
     "concept": "Los Angeles in warm colours.",
     "goal": "Match the summer mood of the song.",
     "tools": [
-      "Affinity Designer",
-      "Canva",
       "Procreate"
     ],
     "images": [
       "/assets/img/illustrations/13.jpeg"
-    ],
-    "client": "Anna Turrei"
+    ]
   },
   {
     "id": "sample-automotive",
