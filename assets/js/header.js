@@ -6,4 +6,5 @@ fetch(new URL('config/studio.json', base),{cache:'no-cache'}).then(r => r.ok ? r
   if (!status || !labels[s.status]) return;
   status.dataset.state = s.status;
   status.textContent = [labels[s.status], s.statusNote].filter(Boolean).join('. ');
+  try { localStorage.setItem('krafhic-status', JSON.stringify({state:s.status, text:status.textContent})); } catch {}
 }).catch(() => {});

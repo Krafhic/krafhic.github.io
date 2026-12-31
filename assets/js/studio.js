@@ -20,6 +20,7 @@ const pair = (tag, title, text) => { const n = el(tag); n.append(el('h3','',titl
 
 read('config/studio.json').then(s => {
   const labels = {open:'Open for commissions', limited:'Limited slots, longer wait', closed:'Busy: commissions are closed for now'};
+  try { localStorage.setItem('krafhic-status', JSON.stringify({state:s.status, text:[labels[s.status], s.statusNote].filter(Boolean).join('. ')})); } catch {}
   document.querySelectorAll('.status').forEach(n => {
     n.dataset.state = s.status;
     n.textContent = [labels[s.status], s.statusNote].filter(Boolean).join('. ');
