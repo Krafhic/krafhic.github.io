@@ -279,3 +279,5 @@ html body.home-page #commission:focus-visible,html body.home-page #contact #butt
 }
 @media(max-width:900px){.home-page .home-decoration{display:none}}
 @media(prefers-reduced-motion:reduce){.home-page .home-decoration::before{animation:none}}
+
+@media(prefers-reduced-motion:no-preference){.home-scene .layer:not(.sky){will-change:transform}}

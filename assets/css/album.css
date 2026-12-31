@@ -16,7 +16,7 @@
 .tool-bubble li{display:flex;align-items:center;gap:10px;padding:5px 0}
 .tool-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;object-fit:contain;background:#fff4d9;color:#202222;font-size:12px;font-weight:700}
 @media(hover:hover){.rail-tools:hover .tool-bubble{opacity:1;visibility:visible}}
-.rail-tools:focus-within .tool-bubble,.rail-tools.show .tool-bubble{opacity:1;visibility:visible}
+.rail-tools:has(:focus-visible) .tool-bubble,.rail-tools.show .tool-bubble{opacity:1;visibility:visible}
 .hire-pill{position:fixed;z-index:19;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;height:48px;padding:0 32px;border-radius:999px;border:2px solid #fff9;background:#6038a5;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px #0006;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s,background-color .3s,color .3s}
 .hire-pill.show{opacity:1;visibility:visible}
 .album-note{position:fixed;z-index:21;left:50%;bottom:84px;transform:translateX(-50%);margin:0;padding:8px 16px;border-radius:8px;background:#202222;color:#fff;font-size:14px;white-space:nowrap}

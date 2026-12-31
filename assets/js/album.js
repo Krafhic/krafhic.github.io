@@ -63,7 +63,8 @@ export function renderAlbum(box, p, email, picture) {
   const touch = matchMedia('(hover: none)');
   toggle.onclick = () => setOpen(!rail.classList.contains('open'));
   // Di layar sentuh tidak ada kursor, jadi daftar software dibuka dengan tap.
-  toolsButton.onclick = () => { if (touch.matches) tools.classList.toggle('show'); };
+  // Di desktop fokus dilepas agar gelembung tidak tertinggal setelah kursor pergi.
+  toolsButton.onclick = e => { if (touch.matches) tools.classList.toggle('show'); else if (e.detail) toolsButton.blur(); };
   document.addEventListener('click', e => { if (!rail.contains(e.target)) { setOpen(false); tools.classList.remove('show'); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 
@@ -81,8 +82,11 @@ export function renderAlbum(box, p, email, picture) {
     pill.style.color = .299 * red + .587 * green + .114 * blue > 140 ? '#111' : '#fff';
   };
   let timer;
+  let tinted = 0;
   const wake = () => {
-    tint(); pill.classList.add('show');
+    // Membaca warna gambar cukup beberapa kali per detik agar scroll tetap ringan.
+    if (performance.now() - tinted > 180) { tinted = performance.now(); tint(); }
+    pill.classList.add('show');
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (pill.matches(':hover, :focus-visible')) return wake();

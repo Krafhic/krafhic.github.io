@@ -86,7 +86,9 @@ function coverCard(w, home = false) {
   const a = el('a', home ? 'home-card' : 'archive-card');
   a.href = workUrl(w.id);
   const image = el('img');
-  image.src = url(w.cover).href;
+  // Kartu memakai thumbnail ringan; kalau belum ada, pakai gambar asli.
+  image.onerror = () => { image.onerror = null; image.src = url(w.cover).href; };
+  image.src = url(w.cover.replace('/illustrations/', '/illustrations/thumbnails/')).href;
   image.alt = w.title;
   image.loading = 'lazy';
   image.decoding = 'async';
@@ -227,7 +229,14 @@ read('config/artworks.json').then(data => {
     if (target) {
       const images = [...$('home-gallery').querySelectorAll('img')];
       images.forEach(i => { i.loading = 'eager'; });
-      Promise.all(images.map(i => i.decode().catch(() => {}))).then(() => target.scrollIntoView({behavior:'instant'}));
+      let touched = false;
+      ['wheel','touchstart','keydown','pointerdown'].forEach(t => window.addEventListener(t, () => { touched = true; }, {once:true, passive:true}));
+      // Tinggi halaman masih bisa berubah sesaat, jadi posisi disamakan lagi selama pengunjung belum menyentuh.
+      const align = () => { if (!touched) target.scrollIntoView({behavior:'instant'}); };
+      Promise.all(images.map(i => i.decode().catch(() => {}))).then(() => {
+        align(); [150, 500, 1000].forEach(t => setTimeout(align, t));
+        if (document.readyState !== 'complete') window.addEventListener('load', align, {once:true});
+      });
     }
     if (!featured.length) $('home-status').textContent = 'Explore the illustration archive for all works.';
     const id = new URL(location.href).searchParams.get('commission');

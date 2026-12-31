@@ -77,7 +77,7 @@ function render() {
   const reduce=reduced.matches;
   document.body.classList.toggle('reduced',reduce);
   const rect=sequence.getBoundingClientRect();
-  const distance=Math.max(1,sequence.offsetHeight-innerHeight);
+  const distance=Math.max(1,sequence.offsetHeight-(getComputedStyle(stage).position==='sticky'?stage.offsetHeight:innerHeight));
   const p=reduce?0:clamp(-rect.top/distance);
   const wipe=smooth((p-.17)/.56), intro=smooth((p-.46)/.39);
   const values={wipe,intro,shift:smooth(p/.65),outline:1-smooth((p-.65)/.25),
@@ -90,15 +90,19 @@ function schedule() {
   if (!scheduled) {scheduled=true;requestAnimationFrame(render);}
 }
 // Diorama sampul: ikut kursor, lalu bergoyang pelan sendiri saat didiamkan atau di layar sentuh.
+const diorama=stage.querySelector('.diorama')||sequence;
+let lastFrame=0;
 function animatePointer(now) {
   if (reduced.matches||ready) { pointerFrame=0; return; }
   const idle=now-lastMove>1500;
   const gx=idle?Math.sin(now/1300)*.85:tx;
   const gy=idle?Math.sin(now/1900)*.6:ty;
-  const ease=idle?.04:.12;
+  // Kecepatan sama di layar 60 Hz maupun 120 Hz.
+  const frames=Math.min(4,(now-(lastFrame||now-16.7))/16.7); lastFrame=now;
+  const ease=1-Math.pow(idle?.96:.88,frames);
   mx+=(gx-mx)*ease;my+=(gy-my)*ease;
-  sequence.style.setProperty('--mx',mx.toFixed(4));
-  sequence.style.setProperty('--my',my.toFixed(4));
+  diorama.style.setProperty('--mx',mx.toFixed(4));
+  diorama.style.setProperty('--my',my.toFixed(4));
   pointerFrame=requestAnimationFrame(animatePointer);
 }
 function startDiorama() {
