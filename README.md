@@ -1,67 +1,94 @@
-# Krafhic ArtFolio
+# 🎨 Panduan Krafhic ArtFolio
 
-Versi ini mempertahankan Home, About, dan Contact serta menambahkan halaman Illustration. Website dapat diterbitkan sebagai situs statis di GitHub Pages.
+> Buka halaman ini setiap kali mau upload karya.
 
-## Isi proyek
+## 📐 Contekan ukuran
 
-- `index.html` — halaman utama.
-- `illustration/index.html` — galeri, filter, dan detail karya.
-- `config/artworks.json` — sumber data tunggal untuk semua karya.
-- `config/index.json` — layanan, tools, dan tautan kontak.
-- `assets/js/site.js` — interaksi halaman.
-- `assets/css/collection.css` — gaya galeri dan detail.
-- `assets/css/style.css` — gaya dasar Krafhic.
-- `assets/img/illustrations/` — gambar karya yang sudah ada.
+| Gambar | Ukuran (px) | Rasio | Maks. file | Di web |
+|---|---|---|---|---|
+| 🖼️ Karya **Works** | 1600 × 2000 | 4:5 | **400 KB** | Thumbnail Works dipotong 4:5 |
+| 📁 **Cover album** | 1600 × 1200 | 4:3 | **400 KB** | Dipotong 4:3 |
+| 📜 **Foto isi album** | lebar 1920, tinggi bebas | bebas | **500 KB** | Utuh, menyambung tanpa jarak |
 
-## Menambah karya
+**Export:** JPEG kualitas 80–85 (atau WebP), warna **sRGB**.
 
-1. Unggah gambar ke folder baru, misalnya `assets/img/illustrations/new-work/`.
-2. Buka `config/artworks.json` di GitHub dan tambahkan satu objek ke dalam daftar.
-3. Simpan perubahan. Setelah publikasi selesai, karya muncul otomatis.
+**Nama file:** huruf kecil, tanpa spasi, dan selalu baru.
+✅ `gryphon-biru-2027.jpg` ❌ `1.jpg`, `Final Fix (2).jpg`
 
-Contoh format (ganti dengan data dan gambar milikmu sendiri):
+---
 
-```json
-{
-  "id": "new-work",
-  "title": "New Work",
-  "year": null,
-  "categories": ["Automotive", "Vector"],
-  "description": "A short description of the artwork.",
-  "technique": "",
-  "featured": true,
-  "cover": "assets/img/illustrations/new-work/final.jpg",
-  "slides": [
-    {"src": "assets/img/illustrations/new-work/final.jpg", "label": "Final artwork"},
-    {"src": "assets/img/illustrations/new-work/sketch.jpg", "label": "Sketch"}
-  ]
-}
-```
+## 🖼️ Menambah karya (Works)
 
-- `id` harus unik. Gunakan huruf kecil dan tanda hubung.
-- `year` dapat berupa angka, misalnya 2026, atau `null` jika belum diisi.
-- Kategori dibuat otomatis dari data. Gunakan ejaan yang konsisten.
-- `featured` bernilai `true` agar tampil di Home atau `false` agar hanya ada di Illustration.
-- Maksimal lima slide ditampilkan. Taruh hasil akhir di posisi pertama. Tambahkan hanya gambar yang tersedia.
-- Tanpa foto proses, cukup isi satu slide. Jika daftar slide kosong, cover dipakai.
-- Pisahkan objek dalam daftar dengan koma. Jangan beri koma setelah objek terakhir.
+1. Buka Pages CMS → **Artwork Manager** → tambah item.
+2. Isi **Artwork ID** (contoh: `gryphon-biru`, jangan sampai kembar).
+3. Isi **Title, Year, Categories, Description**.
+4. Upload **Cover Image**.
+5. Centang **Show on Home** kalau mau tampil di Featured Works (**maks. 8**, mengikuti urutan daftar).
+6. **Save**.
 
-## Mengedit atau menghapus
+💡 Ketik kategori dengan ejaan yang sama, supaya filternya tidak dobel.
 
-Edit objek yang sesuai di `config/artworks.json`. Untuk menghapus karya dari galeri, hapus objeknya dan simpan. Gambar yang tidak dipakai boleh dihapus dari folder setelah memastikan tidak dipakai karya lain.
+## 📁 Menambah project
 
-Kategori awal diperkirakan dari nama dan deskripsi pada ZIP. Periksa dan sesuaikan sendiri. Tahun dan teknik yang belum diketahui dibiarkan kosong. Tidak ada foto proses baru yang dibuat.
+1. Buka **Project Manager** → tambah item.
+2. Isi **Project ID**, **Album Name**, dan **Year**.
+3. Upload **Album Cover**.
+4. Upload **Project Photos**, lalu geser untuk mengatur urutan (atas ke bawah).
+5. Centang **Tools Used**.
+6. Aktifkan **Show on Website**, lalu **Save**.
 
-## Publikasi di GitHub Pages
+💡 Desain panjang? Potong per bagian (tinggi maks. ±2400 px), lebarnya sama, tanpa margin putih.
+💡 Teks di dalam gambar landscape harus besar, karena di HP gambarnya mengecil.
 
-1. Simpan salinan versi lama repositori sebelum mengganti file.
-2. Unggah **isi folder proyek** ke root repositori `krafhic.github.io`. Pastikan `index.html`, `assets`, `config`, dan `illustration` berada sejajar di root.
-3. Simpan perubahan pada branch yang digunakan untuk publikasi.
-4. Jika Pages belum aktif, buka Settings → Pages → Build and deployment. Pilih Deploy from a branch, lalu branch yang berisi file proyek dan folder `/(root)`. Simpan.
-5. Tunggu publikasi selesai. Buka `https://krafhic.github.io/` dan `https://krafhic.github.io/illustration/`.
+---
 
-Jika Pages sudah aktif dari branch tersebut, biasanya tidak perlu menghubungkan ulang. Halaman Illustration mendukung tautan detail seperti `/illustration/?work=red-cephalopoda`.
+## ⚙️ Mengubah info web (Status & Services)
 
-## Catatan pengujian
+| Mau ubah | Kolom |
+|---|---|
+| Badge komisi | **Commission Status**: open, limited, closed |
+| Email tombol Hire | **Email for Project Hire Button** |
+| Paragraf About | **About Paragraphs** |
+| Layanan & langkah order | **Services**, **Order Steps** |
+| Tanya jawab | **FAQ** |
+| Testimoni | **Testimonials** (hanya yang asli) |
 
-Gunakan server HTTP lokal untuk melihat website sebelum publikasi. Membuka HTML dengan klik ganda dapat membuat pembacaan JSON gagal. Pastikan filter, detail, tombol slide, dan tautan kontak berfungsi setelah publikasi. Tombol WhatsApp menyiapkan pesan untuk diperiksa pengunjung sebelum dikirim.
+## 🧩 Ikon software baru
+
+Upload SVG ke `assets/img/tools/`, misalnya `adobe-photoshop.svg`.
+Software yang belum ada di pilihan CMS perlu ditambahkan juga di `.pages.yml`.
+
+---
+
+## 🚀 Update file web di GitHub
+
+1. **Cadangkan dulu:** Code → Download ZIP.
+2. Ekstrak zip perubahan.
+3. **Add file → Upload files**, seret **isi** foldernya, lalu Commit.
+4. `.pages.yml`: klik ikon pensil → **Cmd + A** → tempel → Commit.
+
+⚠️ File di folder `config/` menyimpan isi CMS-mu. Jangan ditimpa dengan versi lama.
+👀 Di Mac, file berawalan titik terlihat dengan **Cmd + Shift + .**
+
+---
+
+## 🛠️ Kalau ada masalah
+
+| Gejala | Coba |
+|---|---|
+| Perubahan belum muncul | Tunggu beberapa menit, lalu **Cmd + Shift + R** |
+| Gambar lama masih tampil | Pakai nama file baru |
+| Gambar rusak/kosong | Cek apakah filenya terhapus dari Media |
+| Loading lambat | Cek ukuran file, kompres di bawah batas |
+| Project tidak muncul | Cek **Show on Website**, ID, dan Album Name |
+| Scroll HP berat | Pastikan "Situs desktop" di Chrome tidak aktif |
+
+---
+
+## ✅ Cek sebelum Save
+
+- [ ] Ukuran dan rasio sesuai
+- [ ] File di bawah batas KB
+- [ ] Nama file baru dan unik
+- [ ] Ejaan judul dan kategori benar
+- [ ] Sudah dilihat di HP setelah tayang
