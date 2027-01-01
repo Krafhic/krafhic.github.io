@@ -23,6 +23,7 @@
 2. Isi **Artwork ID** (contoh: `gryphon-biru`, jangan sampai kembar).
 3. Isi **Title, Year, Categories, Description**.
 4. Upload **Cover Image**.
+   - **Artwork Slides** (opsional, **maks. 5**): hasil akhir di urutan pertama, lalu proses. Ukurannya sama dengan karya (1600 × 2000, maks. 400 KB).
 5. Centang **Show on Home** kalau mau tampil di Featured Works (**maks. 8**, mengikuti urutan daftar).
 6. **Save**.
 
