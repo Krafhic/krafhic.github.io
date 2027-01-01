@@ -151,3 +151,16 @@ body.hide-scroll .nav-content { overscroll-behavior:contain; }
   .nav { position:sticky; top:0; }
   #about, #contact { scroll-margin-top:60px; }
 }
+
+/* Halaman Works (daftar): latar secondary. Halaman detail karya tetap mustard. */
+html body:has(#archive-list:not([hidden])),
+html body:has(#archive-list:not([hidden])) .footer{background:var(--krafhic-secondary,#fff2d5)}
+html body .archive-card .card-meta{color:#6038a5;font-weight:700}
+/* Pil sort dengan panah sendiri supaya jaraknya pas */
+html body .sort-label select{-webkit-appearance:none;appearance:none;min-height:44px;padding:0 44px 0 20px;border-radius:999px;cursor:pointer;
+ background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23202222' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 18px center}
+/* Ajakan di bawah galeri */
+html body .works-cta{margin:clamp(64px,9vw,96px) 0 32px}
+html body .works-cta p{margin:0 0 20px;font-weight:700}
+html body .works-cta .collection-link{margin:0}
+html body .works-cta{display:flex;flex-direction:column;align-items:center;text-align:center}

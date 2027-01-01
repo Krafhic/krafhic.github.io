@@ -6,7 +6,7 @@
   <title>Works — Krafhic</title>
   <link rel="icon" href="../assets/img/logo/logo-icon.ico">
   <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/collection.css?v=2">
+  <link rel="stylesheet" href="../assets/css/collection.css?v=5">
   <link rel="stylesheet" href="../assets/css/site-header.css?v=15">
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/typography.css?v=1">
@@ -45,6 +45,7 @@
       <div class="works-cta"><p>Want an illustration like these?</p><a class="collection-link" href="../#contact">Request a similar illustration</a></div>
     </section>
     <section id="work-detail" hidden aria-label="Artwork details"></section>
+    <script>if(/[?&]work=/.test(location.search)){document.getElementById("archive-list").hidden=true;document.getElementById("work-detail").hidden=false}</script>
     <p id="archive-status" class="load-message" role="status"></p>
   </main>
   <footer class="footer"><div class="copyright">© <span id="current-year">2026</span> KRAFHIC. All Rights Reserved.</div><div class="made-by"><a href="../#cover">Back to Home</a></div></footer>

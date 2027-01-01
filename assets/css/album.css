@@ -38,3 +38,7 @@
 .album-rail .rail-button:hover{filter:brightness(1.08)}
 .project-album .hire-pill{border:0;background:rgb(96 56 165/.72);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:opacity .45s,visibility .45s}
 .album-rail .rail-hire i{color:#fff2d5}
+
+/* Halaman album yang dibuka: latar secondary */
+html.is-album body,html.is-album body .footer{background:var(--krafhic-secondary,#fff2d5)}
+.album-rail .rail-items{box-shadow:0 4px 16px #0004}
