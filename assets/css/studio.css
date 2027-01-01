@@ -125,3 +125,8 @@ html.gate:not(.entered) .cover{position:fixed;top:var(--nav-h,60px);right:0;bott
 .project-story .story-shots img{display:block;width:100%;height:auto;margin:0}
 .story-hire{text-align:center;padding:2.5rem 0 1rem}
 .works-cta{text-align:center;margin:2.5rem 0 1rem}
+
+/* Kotak secondary untuk "What you can order" dan "How it works" */
+.faq-page [data-block]{background:var(--krafhic-secondary,#fff2d5);border-radius:24px;padding:clamp(20px,4vw,36px);margin:1.75rem 0}
+.faq-page [data-block] h2{margin-top:0}
+.faq-page [data-block] .cols{margin-bottom:0}
