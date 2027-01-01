@@ -117,7 +117,8 @@ function openHomeWork(w, trigger) {
   const dialog = $('home-work-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return false;
   homeWorkTrigger = trigger;
-  const slides = [{src:w.cover,label:'Final artwork'}];
+  const slides = (w.slides || []).filter(s => s.src).slice(0,5);
+  if (!slides.length) slides.push({src:w.cover,label:'Final artwork'});
   let index = 0;
   const controls = dialog.querySelector('.home-work-controls');
   const prev = $('home-work-prev'), next = $('home-work-next');
@@ -196,10 +197,49 @@ function showDetail(w) {
     e.preventDefault(); history.pushState({}, '', archiveUrl()); route(); window.scrollTo(0,0);
   });
   detail.append(back);
+  const slides = (w.slides || []).filter(s => s.src).slice(0,5);
+  if (!slides.length) slides.push({src:w.cover,label:'Final artwork'});
   const layout = el('div','detail-layout');
-  const gallery = el('div','detail-gallery'), stage = el('div','detail-stage'), image = el('img');
-  image.src = url(w.cover).href; image.alt = w.title;
-  stage.append(image); gallery.append(stage);
+  const gallery = el('div','detail-gallery');
+  const stage = el('div','detail-stage');
+  const image = el('img');
+  stage.append(image);
+  const controls = el('div','slide-controls');
+  const prev = el('button','slide-arrow','←'), next = el('button','slide-arrow','→');
+  prev.type = next.type = 'button';
+  prev.setAttribute('aria-label','Previous slide'); next.setAttribute('aria-label','Next slide');
+  const counter = el('span','slide-count'); counter.setAttribute('aria-live','polite');
+  controls.append(prev,counter,next);
+  const thumbs = el('div','slide-thumbs');
+  const thumbButtons = slides.map((s,i) => {
+    const b = el('button','slide-thumb'); b.type = 'button';
+    const im = el('img'); im.src = url(s.src).href; im.alt = '';
+    b.append(im,el('span','',s.label || 'Slide ' + (i+1)));
+    b.addEventListener('click', () => setSlide(i));
+    return b;
+  });
+  function setSlide(i) {
+    slideIndex = Math.max(0, Math.min(slides.length - 1, i));
+    const s = slides[slideIndex];
+    image.src = url(s.src).href; image.alt = w.title + ' — ' + (s.label || 'Slide ' + (slideIndex+1));
+    counter.textContent = (slideIndex+1) + ' / ' + slides.length + ' · ' + (s.label || 'Slide');
+    prev.disabled = slideIndex === 0; next.disabled = slideIndex === slides.length-1;
+    thumbButtons.forEach((b,j) => b.setAttribute('aria-pressed',String(slideIndex === j)));
+  }
+  prev.addEventListener('click', () => setSlide(slideIndex-1));
+  next.addEventListener('click', () => setSlide(slideIndex+1));
+  thumbs.append(...thumbButtons);
+  let touchX;
+  stage.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, {passive:true});
+  stage.addEventListener('touchend', e => {
+    if (touchX == null) return;
+    const delta = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(delta) > 45) setSlide(slideIndex + (delta < 0 ? 1 : -1));
+    touchX = null;
+  }, {passive:true});
+  gallery.append(stage);
+  // Satu gambar saja: tombol geser dan thumbnail tidak perlu tampil.
+  if (slides.length > 1) gallery.append(controls,thumbs);
   const info = el('div','detail-info');
   info.append(el('p','eyebrow','KRAFHIC / ARTWORK'),el('h1','detail-title',w.title));
   info.append(el('p','detail-meta',[w.workType,w.client,...(w.categories || []),w.year,w.technique].filter(Boolean).join(' · ')));
@@ -208,6 +248,12 @@ function showDetail(w) {
   commission.href = contactUrl(w.id).href;
   info.append(commission);
   layout.append(gallery,info); detail.append(layout);
+  setSlide(0);
+  detail.onkeydown = e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault(); setSlide(slideIndex + (e.key === 'ArrowRight' ? 1 : -1));
+    }
+  };
 }
 function route() {
   if (!$('archive-list')) return;
@@ -239,7 +285,7 @@ read('config/artworks.json').then(data => {
         if (document.readyState !== 'complete') window.addEventListener('load', align, {once:true});
       });
     }
-    if (!featured.length) $('home-status').textContent = 'Explore the illustration archive for all works.';
+    if (!featured.length) $('home-status').textContent = 'New works are on the way.';
     const id = new URL(location.href).searchParams.get('commission');
     const w = works.find(x => x.id === id);
     if (w && !$('message').value) $('message').value = 'Hi Kaka, I’m interested in a custom illustration inspired by ' + w.title + '. Here are my project details: ';
