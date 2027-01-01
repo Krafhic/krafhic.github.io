@@ -286,3 +286,17 @@ html body.home-page #commission:focus-visible,html body.home-page #contact #butt
 .home-net{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:var(--intro);clip-path:polygon(calc(100% - var(--wipe) * 130%) 0,100% 0,100% 100%,calc(130% - var(--wipe) * 130%) 100%)}
 .home-net{-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 82%,transparent)}
 .home-net[hidden]{display:none}
+
+/* About pas satu layar: ukurannya mengikuti tinggi layar */
+html body.home-page main #about{
+ scroll-margin-top:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-height:calc(100vh - var(--header-height));min-height:calc(100svh - var(--header-height));
+ padding-top:calc(var(--wave-height) + 1svh);padding-bottom:calc(var(--wave-height) * .5 + 1svh)
+}
+html body.home-page main #about h2{margin:0 0 1.8svh;font-size:clamp(2.2rem,8svh,4.5rem)}
+html body.home-page main #about .img-profile{width:clamp(84px,17svh,180px);height:clamp(84px,17svh,180px);flex:none;margin:0}
+html body.home-page main #about #about-description{margin:2svh 0 0;font-size:clamp(13px,1.9svh,17px);line-height:1.5}
+html body.home-page main #about #about-description span + span{margin-top:.6em}
+html body.home-page main #about .about-info{margin-top:2svh;gap:1svh}
+html body.home-page main #about .about-info p:empty{display:none}
+html body.home-page main #about .social-media{margin:1.8svh 0 0;padding:0}
