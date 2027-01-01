@@ -208,5 +208,5 @@ content:
         type: select
         options:
           multiple: true
-          values: [Affinity Designer, Affinity Photo, Affinity Publisher, Canva, Procreate, Adobe Photoshop, Adobe Illustrator]
+          values: [Affinity, Canva, Procreate, Adobe Photoshop, Adobe Illustrator]
       - { name: images, label: "Project Photos (drag to reorder)", type: image, options: { multiple: true, unique: true } }
