@@ -61,10 +61,11 @@ content:
         label: Cover Image
         type: image
         required: true
+        description: "Nama file baru dan unik. Sisi terpanjang sekitar 1600 px, di bawah 400 KB."
       - name: slides
         label: Artwork Slides
         type: object
-        description: "Put the final artwork first, followed by up to four process images."
+        description: "Opsional, maks. 5. Taruh hasil akhir di urutan pertama, lalu gambar proses."
         list:
           max: 5
           collapsible:
@@ -94,20 +95,9 @@ content:
             label: Profile
             type: object
             fields:
-              - name: tagline
-                label: Tagline
-                type: string
-              - name: services
-                label: Services
-                type: string
-                list: true
               - name: experience
                 label: Experience
                 type: string
-              - name: tools
-                label: Tools
-                type: string
-                list: true
           - name: links
             label: Contact & Social Links
             type: object
