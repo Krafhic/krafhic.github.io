@@ -295,7 +295,7 @@ html body.home-page main #about{
 }
 html body.home-page main #about h2{margin:0 0 1.8svh;font-size:clamp(2.2rem,8svh,4.5rem)}
 html body.home-page main #about .img-profile{width:clamp(84px,17svh,180px);height:clamp(84px,17svh,180px);flex:none;margin:0}
-html body.home-page main #about #about-description{margin:2svh 0 0;font-size:clamp(13px,1.9svh,17px);line-height:1.5}
+html body.home-page main #about #about-description{margin:2svh 0 0;font-size:clamp(15px,1.9svh,17px);line-height:1.5}
 html body.home-page main #about #about-description span + span{margin-top:.6em}
 html body.home-page main #about .about-info{margin-top:2svh;gap:1svh}
 html body.home-page main #about .about-info p:empty{display:none}

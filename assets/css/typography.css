@@ -1,0 +1,45 @@
+/* Hirarki tipografi Krafhic: hanya ukuran, ketebalan, dan jarak baris. Dimuat paling akhir. */
+:root{--t-title:clamp(40px,8vw,72px);--t-sub:24px;--t-item:18px;--t-body:15px;--t-small:13px;--t-tiny:12px}
+@media(min-width:761px){:root{--t-sub:28px;--t-item:20px;--t-body:17px;--t-small:14px;--t-tiny:14px}}
+
+/* 1. Judul halaman dan section, sama besar di semua tempat */
+html body main h1.display,
+html body.home-page main section h2.display,
+html body.home-page main section#about h2,
+html body.home-page main section#contact h2{font-size:var(--t-title);line-height:1.05}
+
+/* 2. Subjudul dan judul item */
+html body .faq-page h2{font-size:var(--t-sub);font-weight:700;line-height:1.25}
+html body .faq-page .cols h3{font-size:var(--t-item);font-weight:700;line-height:1.35}
+html body .faq-page summary{font-size:var(--t-item);line-height:1.45}
+
+/* 3. Teks bacaan */
+html body .archive-heading p:not(.eyebrow),
+html body .faq-page .cols p,
+html body .faq-page #faq-list p,
+html body.home-page main section#contact .contact-content>p,
+html body.home-page main section#contact .other-contact-content>p,
+html body .works-cta p,
+html body .story-hire p,
+html body .detail-info p:not(.eyebrow),
+html body .home-work-dialog p:not(.eyebrow),
+html body .load-message{font-size:var(--t-body);line-height:1.6}
+
+/* 4. Keterangan kecil */
+html body .project-card p,
+html body .card-meta,
+html body .footer .copyright,
+html body .footer .made-by,
+html body .footer .made-by a{font-size:var(--t-small);line-height:1.5}
+@media(max-width:760px){
+ html body .home-services li{font-size:var(--t-small)}
+ html body .site-header .header-status,
+ html body .home-sequence .home-eyebrow{font-size:var(--t-tiny)}
+}
+/* Layar sangat pendek: About tetap muat satu layar */
+@media(max-width:760px) and (max-height:600px){
+ html body.home-page main section#about #about-description{font-size:13px;line-height:1.4}
+ html body.home-page main section#about .img-profile{width:68px;height:68px}
+ html body.home-page main section#about h2{font-size:34px;margin-bottom:6px}
+}
+html body .home-sequence .home-eyebrow{font-size:clamp(12px,1.1vw,14px)}
