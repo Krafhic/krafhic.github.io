@@ -36,7 +36,8 @@ export function renderAlbum(box, p, email, picture) {
   toolsButton.append(icon('ri-tools-line'));
   const bubble = make('ul', 'tool-bubble', {id:'tool-bubble', role:'tooltip'});
   // Ikon diambil dari assets/img/tools/<nama-tool>.svg; kalau belum ada, tampil inisialnya.
-  const names = (p.tools || []).map(t => typeof t === 'string' ? t : t.name).filter(Boolean);
+  // Nama lama "Affinity Designer/Photo/Publisher" ditampilkan sebagai satu "Affinity".
+  const names = [...new Set((p.tools || []).map(t => typeof t === 'string' ? t : t.name).filter(Boolean).map(n => /^affinity/i.test(n) ? 'Affinity' : n))];
   bubble.append(...names.map(toolName => {
     const li = make('li'), label = make('span');
     const initials = make('span', 'tool-mark', {'aria-hidden':'true'});
