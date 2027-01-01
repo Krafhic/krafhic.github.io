@@ -281,3 +281,8 @@ html body.home-page #commission:focus-visible,html body.home-page #contact #butt
 @media(prefers-reduced-motion:reduce){.home-page .home-decoration::before{animation:none}}
 
 @media(prefers-reduced-motion:no-preference){.home-scene .layer:not(.sky){will-change:transform}}
+
+/* Latar Vanta.js pada halaman pengenalan */
+.home-net{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:var(--intro);clip-path:polygon(calc(100% - var(--wipe) * 130%) 0,100% 0,100% 100%,calc(130% - var(--wipe) * 130%) 100%)}
+.home-net{-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 82%,transparent)}
+.home-net[hidden]{display:none}
