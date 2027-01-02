@@ -38,7 +38,7 @@ content:
         type: select
         options:
           multiple: true
-          values: [Automotive, Fantasy, Vector, Character, Apparel, Poster, Cover Art, Illustration]
+          values: [Automotive, Otherworldly, Coloring Book, Streetwear, Poster, Cover Art]
       - name: description
         label: Description
         type: text
