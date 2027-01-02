@@ -309,3 +309,27 @@ html:has(.home-work-dialog[open]){scrollbar-gutter:stable}
 
 /* Judul profesi disembunyikan sampai teks acak dimulai */
 .home-page:not(.reduced) .home-profession:not(.revealed) .profession-label{opacity:0}
+
+/* Transisi sampul ke pengenalan: hanya transform dan opacity (digarap GPU) */
+.home-page:not(.reduced) .home-sequence{--ease:cubic-bezier(.65,0,.25,1)}
+.home-page:not(.reduced) .home-wipe{inset:0 auto 0 0;width:160%;clip-path:polygon(18.75% 0,100% 0,100% 100%,0 100%);transform:translate3d(62.5%,0,0);transition:transform 1.1s var(--ease);will-change:transform}
+.home-page:not(.reduced) .show-intro .home-wipe{transform:translate3d(-18.75%,0,0)}
+.home-page:not(.reduced) .home-scene{transition:transform 1.1s var(--ease)}
+.home-page:not(.reduced) .show-intro .home-scene{transform:translate3d(-40px,0,0)}
+.home-page:not(.reduced) .home-slashes{opacity:0}
+.home-page:not(.reduced) .home-slashes i{transform:skewX(-18deg) translate3d(0,0,0);transition:transform 1.1s var(--ease)}
+.home-page:not(.reduced) .show-intro .home-slashes i{transform:skewX(-18deg) translate3d(-130vw,0,0)}
+.home-page:not(.reduced) .moving .home-slashes{opacity:.92}
+.home-page:not(.reduced) .home-identity{clip-path:none;opacity:0;transform:translate3d(0,40px,0);transition:opacity .35s ease,transform .6s var(--ease)}
+.home-page:not(.reduced) .show-intro .home-identity{opacity:1;transform:translate3d(0,0,0);transition:opacity .6s ease .5s,transform .8s cubic-bezier(.2,.8,.2,1) .45s}
+.home-page:not(.reduced) .home-wordmark h1{transform:rotate(-4deg);transition:transform .8s var(--ease) .3s}
+.home-page:not(.reduced) .show-intro .home-wordmark h1{transform:rotate(0deg)}
+.home-page:not(.reduced) .home-outline{clip-path:none;opacity:0}
+.home-page:not(.reduced) .home-services li{transition:translate .8s cubic-bezier(.2,.8,.2,1) .6s}
+.home-page:not(.reduced) .show-intro .home-services li{translate:0 0}
+.home-page:not(.reduced) .home-scroll-cue{transition:opacity .3s}
+.home-page:not(.reduced) .show-intro .home-scroll-cue{opacity:0}
+.home-page:not(.reduced) .moving.show-intro .home-outline{animation:intro-flash 1.2s ease both}
+.home-page:not(.reduced) .moving.show-intro .home-guide{animation:intro-flash 1.1s ease both}
+@keyframes intro-flash{0%,100%{opacity:0}55%{opacity:1}}
+.home-page:not(.reduced) .no-anim,.home-page:not(.reduced) .no-anim *{transition:none!important}

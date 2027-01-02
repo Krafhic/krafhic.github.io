@@ -13,7 +13,6 @@ document.querySelectorAll('.home-services li, #services li').forEach(label=>{
   label.style.setProperty('--delay',(-Math.random()*5).toFixed(2)+'s');
 });
 const clamp = x => Math.min(1,Math.max(0,x));
-const smooth = x => { x=clamp(x); return x*x*(3-2*x); };
 let scheduled=false, ready=false, mx=0, my=0, tx=0, ty=0, pointerFrame=0, lastMove=-Infinity;
 const profession=document.querySelector('.home-profession');
 const visual=profession.querySelector('.profession-visual');
@@ -34,7 +33,7 @@ function scrambleTitle() {
     cell.className='scramble-char';
     cell.dataset.final=letter===' ' ? '\u00a0' : letter;
     const ink=document.createElement('span');
-    ink.textContent=cell.dataset.final;
+    ink.textContent=letter===' ' ? cell.dataset.final : glyphs[Math.floor(Math.random()*glyphs.length)];
     cell.append(ink);
     visual.append(cell);
     return {cell,ink,letter};
@@ -60,8 +59,6 @@ function scrambleTitle() {
 function setReady(value) {
   if (ready === value) return;
   ready=value;
-  if (value) scrambleTitle();
-  else stopScramble();
   document.body.classList.toggle('nav-ready',value);
   identity.inert=!value;
   identity.setAttribute('aria-hidden',String(!value));
@@ -72,19 +69,41 @@ function setReady(value) {
     menu.dispatchEvent(new Event('change'));
   }
 }
+// Scroll hanya memicu; gerakannya dikerjakan CSS (transform & opacity) supaya mulus.
+let shown=null, busy=false, doneTimer=0, textTimer=0, revealed=false;
+function revealTitle() {
+  if (revealed) return;
+  revealed=true;
+  profession.classList.add('revealed');
+  scrambleTitle();
+}
+function settle() {
+  busy=false;
+  sequence.classList.remove('moving','no-anim');
+  setReady(shown);
+  startDiorama();
+}
+function showIntro(next, instant) {
+  shown=next; busy=!instant;
+  clearTimeout(doneTimer); clearTimeout(textTimer);
+  sequence.classList.toggle('no-anim',instant);
+  sequence.classList.toggle('moving',!instant);
+  sequence.classList.toggle('show-intro',next);
+  if (!next) setReady(false);
+  if (next && !revealed) textTimer=setTimeout(revealTitle,instant?0:600);
+  if (instant) requestAnimationFrame(()=>requestAnimationFrame(settle));
+  else doneTimer=setTimeout(settle,1200);
+}
 function render() {
   scheduled=false;
   const reduce=reduced.matches;
   document.body.classList.toggle('reduced',reduce);
+  if (reduce) { setReady(sequence.getBoundingClientRect().bottom<innerHeight*.9); return; }
   const rect=sequence.getBoundingClientRect();
-  const distance=Math.max(1,sequence.offsetHeight-(getComputedStyle(stage).position==='sticky'?stage.offsetHeight:innerHeight));
-  const p=reduce?0:clamp(-rect.top/distance);
-  const wipe=smooth((p-.17)/.56), intro=smooth((p-.46)/.39);
-  const values={wipe,intro,shift:smooth(p/.65),outline:1-smooth((p-.65)/.25),
-    guide:Math.max(0,Math.sin(clamp((p-.2)/.58)*Math.PI)),slash:Math.sin(wipe*Math.PI)*.92};
-  Object.entries(values).forEach(([k,v])=>sequence.style.setProperty('--'+k,v.toFixed(4)));
-  setReady(reduce?rect.bottom<innerHeight*.9:p>=.85);
-  startDiorama();
+  const distance=Math.max(1,sequence.offsetHeight-stage.offsetHeight);
+  const progress=clamp(-rect.top/distance);
+  const next=progress>(shown ? .02 : .05);
+  if (next!==shown) showIntro(next, shown===null);
 }
 function schedule() {
   if (!scheduled) {scheduled=true;requestAnimationFrame(render);}
@@ -93,7 +112,7 @@ function schedule() {
 const diorama=stage.querySelector('.diorama')||sequence;
 let lastFrame=0;
 function animatePointer(now) {
-  if (reduced.matches||ready) { pointerFrame=0; return; }
+  if (reduced.matches||ready||busy) { pointerFrame=0; return; }
   const idle=now-lastMove>1500;
   const gx=idle?Math.sin(now/1300)*.85:tx;
   const gy=idle?Math.sin(now/1900)*.6:ty;
@@ -106,7 +125,7 @@ function animatePointer(now) {
   pointerFrame=requestAnimationFrame(animatePointer);
 }
 function startDiorama() {
-  if (!pointerFrame&&!reduced.matches&&!ready) pointerFrame=requestAnimationFrame(animatePointer);
+  if (!pointerFrame&&!reduced.matches&&!ready&&!busy) pointerFrame=requestAnimationFrame(animatePointer);
 }
 stage.addEventListener('pointermove',e=>{
   if (reduced.matches||ready||e.pointerType==='touch') return;
