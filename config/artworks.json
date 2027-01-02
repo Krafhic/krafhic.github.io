@@ -28,5 +28,34 @@
         "label": "Final artwork"
       }
     ]
+  },
+  {
+    "id": "unsent-ciao",
+    "title": "Unsent Ciao",
+    "year": 2026,
+    "categories": [
+      "Otherworldly"
+    ],
+    "workType": "Personal",
+    "featured": false,
+    "cover": "/assets/img/illustrations/thumbnails/unsent-ciao.jpg",
+    "slides": [
+      {
+        "src": "/assets/img/illustrations/thumbnails/unsent-ciao.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/thumbnails/unsent-ciao-slide2.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/thumbnails/unsent-ciao-slide3.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/thumbnails/unsent-ciao-slide4.jpg",
+        "label": "Final artwork"
+      }
+    ]
   }
 ]
