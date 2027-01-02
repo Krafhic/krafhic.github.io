@@ -77,10 +77,18 @@ function revealTitle() {
   profession.classList.add('revealed');
   scrambleTitle();
 }
+// Di HP posisi status bergeser saat tombol menu muncul: geser halus, jangan melompat.
+function setHeaderReady(value) {
+  const status=document.querySelector('.header-status');
+  const before=status?.getBoundingClientRect().left;
+  setReady(value);
+  const dx=status ? before-status.getBoundingClientRect().left : 0;
+  if (dx) status.animate([{transform:'translateX('+dx+'px)'},{transform:'none'}],{duration:600,easing:'cubic-bezier(.65,0,.25,1)'});
+}
 function settle() {
   busy=false;
   sequence.classList.remove('moving','no-anim');
-  setReady(shown);
+  setHeaderReady(shown);
   startDiorama();
 }
 function showIntro(next, instant) {
@@ -93,7 +101,7 @@ function showIntro(next, instant) {
   document.body.classList.add('header-sync');
   document.body.classList.toggle('header-in',next);
   if (next) {
-    setReady(true);
+    setHeaderReady(true);
     // Teks acak diulang setiap kali masuk dari sampul.
     stopScramble();
     revealed=false;
