@@ -312,12 +312,12 @@ html:has(.home-work-dialog[open]){scrollbar-gutter:stable}
 
 /* Transisi sampul ke pengenalan: hanya transform dan opacity (digarap GPU) */
 .home-page:not(.reduced) .home-sequence{--ease:cubic-bezier(.65,0,.25,1)}
-.home-page:not(.reduced) .home-wipe{inset:0 auto 0 0;width:160%;clip-path:polygon(18.75% 0,100% 0,100% 100%,0 100%);transform:translate3d(62.5%,0,0);transition:transform 1.1s var(--ease);will-change:transform}
+.home-page:not(.reduced) .home-wipe{inset:0 auto 0 0;width:160%;clip-path:polygon(18.75% 0,100% 0,100% 100%,0 100%);transform:translate3d(75%,0,0);transition:transform 1.1s var(--ease);will-change:transform}
 .home-page:not(.reduced) .show-intro .home-wipe{transform:translate3d(-18.75%,0,0)}
 .home-page:not(.reduced) .home-scene{transition:transform 1.1s var(--ease)}
 .home-page:not(.reduced) .show-intro .home-scene{transform:translate3d(-40px,0,0)}
 .home-page:not(.reduced) .home-slashes{opacity:0}
-.home-page:not(.reduced) .home-slashes i{transform:skewX(-18deg) translate3d(0,0,0);transition:transform 1.1s var(--ease)}
+.home-page:not(.reduced) .home-slashes i{transform:skewX(-18deg) translate3d(30vw,0,0);transition:transform 1.1s var(--ease);will-change:transform}
 .home-page:not(.reduced) .show-intro .home-slashes i{transform:skewX(-18deg) translate3d(-130vw,0,0)}
 .home-page:not(.reduced) .moving .home-slashes{opacity:.92}
 .home-page:not(.reduced) .home-identity{clip-path:none;opacity:0;transform:translate3d(0,40px,0);transition:opacity .35s ease,transform .6s var(--ease)}
@@ -333,3 +333,8 @@ html:has(.home-work-dialog[open]){scrollbar-gutter:stable}
 .home-page:not(.reduced) .moving.show-intro .home-guide{animation:intro-flash 1.1s ease both}
 @keyframes intro-flash{0%,100%{opacity:0}55%{opacity:1}}
 .home-page:not(.reduced) .no-anim,.home-page:not(.reduced) .no-anim *{transition:none!important}
+
+/* Header tampil serentak: logo, menu, dan status komisi */
+.home-page.header-sync:not(.reduced) .site-header{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.home-page.header-sync.header-in:not(.reduced) .site-header{opacity:1;visibility:visible;transition:opacity .6s ease .45s,visibility 0s}
+.home-page.header-sync .site-header *{transition-property:color,background-color,transform}

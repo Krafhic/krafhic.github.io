@@ -89,8 +89,17 @@ function showIntro(next, instant) {
   sequence.classList.toggle('no-anim',instant);
   sequence.classList.toggle('moving',!instant);
   sequence.classList.toggle('show-intro',next);
-  if (!next) setReady(false);
-  if (next && !revealed) textTimer=setTimeout(revealTitle,instant?0:600);
+  // Seluruh header (logo, menu, status) muncul dan hilang bersamaan.
+  document.body.classList.add('header-sync');
+  document.body.classList.toggle('header-in',next);
+  if (next) {
+    setReady(true);
+    // Teks acak diulang setiap kali masuk dari sampul.
+    stopScramble();
+    revealed=false;
+    profession.classList.remove('revealed');
+    textTimer=setTimeout(revealTitle,instant?0:600);
+  }
   if (instant) requestAnimationFrame(()=>requestAnimationFrame(settle));
   else doneTimer=setTimeout(settle,1200);
 }
