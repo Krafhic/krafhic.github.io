@@ -30,3 +30,12 @@ html body :is(.filter-button,.sort-label select):is(:hover,:focus-visible){trans
 
 /* Ikon About: lompat sekali lalu kembali, sama seperti Contact */
 html body .social-media .social-link a i:hover{transform:none}
+
+/* HP dan tablet: ikon Contact polos, tanpa bingkai tombol */
+@media (max-width:1024px){
+  html body #contact .other-contact-content a,
+  html body #contact .other-contact-content a:is(:hover,:focus-visible){
+    border:0!important;background:transparent!important;color:var(--k-ink)!important;box-shadow:none!important}
+  html body #contact .other-contact-content a:focus-visible{outline:2px solid var(--k-purple);outline-offset:4px}
+  html body #contact .other-contact-content a i:hover{transform:none}
+}
