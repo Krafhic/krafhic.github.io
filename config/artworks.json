@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": "nocturne-01",
+    "title": "Nocturne",
+    "year": 2026,
+    "categories": [
+      "Fantasy"
+    ],
+    "description": "I am trying something new.\n\nI wanted to explore a clean, minimalist style while playing with the lighting, texture, palette and mood. So I created this.",
+    "workType": "Personal",
+    "featured": true,
+    "cover": "/assets/img/illustrations/nocturne.jpg",
+    "slides": [
+      {
+        "src": "/assets/img/illustrations/nocturne-slide2.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/nocturne-slide3.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/nocturne-slide4.jpg",
+        "label": "Final artwork"
+      }
+    ]
+  }
+]
