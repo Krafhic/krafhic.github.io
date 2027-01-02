@@ -300,3 +300,13 @@ html body.home-page main #about #about-description span + span{margin-top:.6em}
 html body.home-page main #about .about-info{margin-top:2svh;gap:1svh}
 html body.home-page main #about .about-info p:empty{display:none}
 html body.home-page main #about .social-media{margin:1.8svh 0 0;padding:0}
+
+/* Preview Featured Works: tombol X tetap, hanya isi yang scroll */
+.home-work-dialog{overflow:hidden}
+.home-work-dialog[open]{display:flex;flex-direction:column}
+.home-work-close{position:static;float:none;flex:none;align-self:flex-end;margin:12px 12px 0 0}
+.home-work-dialog-inner{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-top:10px}
+.home-work-image{min-height:180px;flex-shrink:0}
+.home-work-image img{transition:opacity .2s}
+.home-work-image img.is-loading{opacity:0}
+html:has(.home-work-dialog[open]){scrollbar-gutter:stable}

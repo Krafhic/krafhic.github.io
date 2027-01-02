@@ -125,8 +125,13 @@ function openHomeWork(w, trigger) {
   const show = i => {
     index = Math.max(0,Math.min(slides.length-1,i));
     const slide = slides[index];
-    $('home-work-image').src = url(slide.src).href;
-    $('home-work-image').alt = w.title + ' — ' + (slide.label || 'Artwork');
+    // Elemen <img> baru, agar gambar karya sebelumnya tidak sempat tampil.
+    const old = $('home-work-image'), img = old.cloneNode(false);
+    img.className = 'is-loading';
+    img.onload = img.onerror = () => img.classList.remove('is-loading');
+    img.src = url(slide.src).href;
+    old.replaceWith(img);
+    img.alt = w.title + ' — ' + (slide.label || 'Artwork');
     $('home-work-count').textContent = (index+1) + ' / ' + slides.length;
     prev.disabled = index === 0;
     next.disabled = index === slides.length-1;
@@ -140,18 +145,20 @@ function openHomeWork(w, trigger) {
   $('home-work-commission').onclick = () => {
     const message = $('message');
     if (message && !message.value.trim()) message.value = 'Hi Kaka, I’m interested in a custom illustration inspired by ' + w.title + '. Here are my project details: ';
+    document.body.classList.remove('hide-scroll');
     dialog.close();
   };
   show(0);
   dialog.showModal();
-  dialog.scrollTop = 0;
+  document.body.classList.add('hide-scroll');
+  dialog.querySelector('.home-work-dialog-inner').scrollTop = 0;
   return true;
 }
 const homeDialog = $('home-work-dialog');
 if (homeDialog) {
   homeDialog.querySelector('.home-work-close').addEventListener('click',()=>homeDialog.close());
   homeDialog.addEventListener('click',e=>{ if(e.target === homeDialog) homeDialog.close(); });
-  homeDialog.addEventListener('close',()=>{homeWorkTrigger?.focus({preventScroll:true});homeWorkTrigger=null;});
+  homeDialog.addEventListener('close',()=>{document.body.classList.remove('hide-scroll');homeWorkTrigger?.focus({preventScroll:true});homeWorkTrigger=null;});
 }
 let works = [], category = 'All', slideIndex = 0;
 const allCategories = () => [...new Set(works.flatMap(w => w.categories || []))].sort();
@@ -305,8 +312,9 @@ document.addEventListener('touchstart', () => {}, {passive:true});
 
 // iOS Safari can still drag a page with hidden overflow, so block the gesture while the menu is open.
 document.addEventListener('touchmove', e => {
-  if (!toggle?.checked) return;
-  const box = e.target.closest?.('.nav-content');
+  const popup = homeDialog?.open;
+  if ((!toggle?.checked && !popup) || e.touches.length > 1) return;
+  const box = e.target.closest?.(popup ? '.home-work-dialog-inner' : '.nav-content');
   if (!box || box.scrollHeight <= box.clientHeight) e.preventDefault();
 }, {passive:false});
 // Unlock if the screen becomes wide enough that the menu button disappears.
