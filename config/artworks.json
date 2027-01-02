@@ -9,8 +9,12 @@
     "description": "I am trying something new.\n\nI wanted to explore a clean, minimalist style while playing with the lighting, texture, palette and mood. So I created this.",
     "workType": "Personal",
     "featured": true,
-    "cover": "/assets/img/illustrations/nocturne.jpg",
+    "cover": "/assets/img/illustrations/thumbnails/nocturne.jpg",
     "slides": [
+      {
+        "src": "/assets/img/illustrations/nocturne.jpg",
+        "label": "Final artwork"
+      },
       {
         "src": "/assets/img/illustrations/nocturne-slide2.jpg",
         "label": "Final artwork"
