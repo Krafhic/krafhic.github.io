@@ -1,7 +1,7 @@
 .home-sequence{
  --yellow:#f5bf48;--ink:#202222;--cream:#fff4d9;--purple:#7851ce;
  --wipe:0;--intro:0;--shift:0;--mx:0;--my:0;--outline:1;--guide:0;--slash:0;
- height:230vh;height:230svh;position:relative;background:var(--yellow)
+ height:170vh;height:170svh;position:relative;background:var(--yellow)
 }
 .home-stage{height:100vh;height:100svh;position:sticky;top:0;overflow:hidden;isolation:isolate;background:var(--yellow)}
 .home-scene,.home-wipe,.home-slashes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -282,10 +282,6 @@ html body.home-page #commission:focus-visible,html body.home-page #contact #butt
 
 @media(prefers-reduced-motion:no-preference){.home-scene .layer:not(.sky){will-change:transform}}
 
-/* Latar Vanta.js pada halaman pengenalan */
-.home-net{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:var(--intro);clip-path:polygon(calc(100% - var(--wipe) * 130%) 0,100% 0,100% 100%,calc(130% - var(--wipe) * 130%) 100%)}
-.home-net{-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 82%,transparent)}
-.home-net[hidden]{display:none}
 
 /* About pas satu layar: ukurannya mengikuti tinggi layar */
 html body.home-page main #about{
@@ -310,3 +306,6 @@ html body.home-page main #about .social-media{margin:1.8svh 0 0;padding:0}
 .home-work-image img{transition:opacity .2s}
 .home-work-image img.is-loading{opacity:0}
 html:has(.home-work-dialog[open]){scrollbar-gutter:stable}
+
+/* Judul profesi disembunyikan sampai teks acak dimulai */
+.home-page:not(.reduced) .home-profession:not(.revealed) .profession-label{opacity:0}
