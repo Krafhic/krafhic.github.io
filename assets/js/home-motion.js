@@ -83,7 +83,7 @@ function setHeaderReady(value) {
   const before=status?.getBoundingClientRect().left;
   setReady(value);
   const dx=status ? before-status.getBoundingClientRect().left : 0;
-  if (dx) status.animate([{transform:'translateX('+dx+'px)'},{transform:'none'}],{duration:600,easing:'cubic-bezier(.65,0,.25,1)'});
+  if (dx) status.animate([{transform:'translateX('+dx+'px)'},{transform:'none'}],{duration:500,easing:'cubic-bezier(.65,0,.25,1)'});
 }
 function settle() {
   busy=false;
@@ -100,6 +100,8 @@ function showIntro(next, instant) {
   // Seluruh header (logo, menu, status) muncul dan hilang bersamaan.
   document.body.classList.add('header-sync');
   document.body.classList.toggle('header-in',next);
+  // Saat kembali ke sampul, status bergeser segera setelah menu memudar.
+  if (!next && !instant) textTimer=setTimeout(()=>setHeaderReady(false),250);
   if (next) {
     setHeaderReady(true);
     // Teks acak diulang setiap kali masuk dari sampul.

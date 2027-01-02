@@ -338,10 +338,12 @@ html:has(.home-work-dialog[open]){scrollbar-gutter:stable}
 .home-page.header-sync:not(.header-in):not(.reduced) .site-header,
 .home-page:not(.reduced):has(.home-sequence.moving) .site-header{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
 @media (min-width:761px){
- .home-page.header-sync:not(.reduced) .site-header .nav-content{opacity:0;transition:opacity .35s ease}
- .home-page.header-sync.header-in:not(.reduced) .site-header .nav-content{opacity:1;transition:opacity .6s ease .45s}
+ .home-page.header-sync:not(.reduced) .site-header .nav-content{animation:header-menu-out .25s ease both!important}
+ .home-page.header-sync.header-in:not(.reduced) .site-header .nav-content{animation:header-menu-in .45s ease .9s both!important}
 }
 @media (max-width:760px){
- .home-page.header-sync:not(.reduced) .site-header #menu-toggle{opacity:0;transition:opacity .35s ease}
- .home-page.header-sync.header-in:not(.reduced) .site-header #menu-toggle{opacity:1;transition:opacity .6s ease .45s}
+ .home-page.header-sync:not(.reduced) .site-header #menu-toggle{animation:header-menu-out .25s ease both!important}
+ .home-page.header-sync.header-in:not(.reduced) .site-header #menu-toggle{animation:header-menu-in .45s ease .9s both!important}
 }
+@keyframes header-menu-in{from{opacity:0}to{opacity:1}}
+@keyframes header-menu-out{from{opacity:1}to{opacity:0}}

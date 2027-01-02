@@ -1,0 +1,32 @@
+/* Fondasi KRAFHIC: warna, tombol, garis. Dimuat paling akhir. */
+:root{--k-mustard:#ffbb33;--k-purple:#6038a5;--k-cream:#fff4d9;--k-ink:#202222;--line:2px;--r-card:16px;--r-btn:999px}
+html body .home-sequence{--purple:var(--k-purple);--cream:var(--k-cream);--ink:var(--k-ink)}
+
+/* Dua jenis tombol saja */
+html body :is(.home-primary,.home-secondary,.collection-link,.commission,#home-work-commission,#button-whatsapp,.footer .made-by a[href="../"],#contact .other-contact-content a){
+  border:var(--line) solid var(--k-ink)!important;border-radius:var(--r-btn)!important;box-shadow:none!important;
+  transition:background-color .2s,color .2s,transform .2s,box-shadow .2s!important}
+/* Utama */
+html body :is(.home-primary,.collection-link,#home-work-commission,#button-whatsapp){background:var(--k-purple)!important;color:var(--k-cream)!important}
+/* Sekunder */
+html body :is(.home-secondary,.commission,.footer .made-by a[href="../"],#contact .other-contact-content a){background:transparent!important;color:var(--k-ink)!important}
+html body :is(.commission,#home-work-commission,#button-whatsapp,#contact .other-contact-content a) :is(i,span){color:inherit!important}
+/* Hover dan fokus: satu perilaku */
+html body :is(.home-primary,.home-secondary,.collection-link,.commission,#home-work-commission,#button-whatsapp,.footer .made-by a[href="../"],#contact .other-contact-content a):is(:hover,:focus-visible){
+  background:var(--k-ink)!important;color:var(--k-cream)!important;transform:none!important;translate:none!important;box-shadow:0 4px 0 rgba(32,34,34,.25)!important}
+
+/* Filter galeri mengikuti garis dan warna yang sama */
+html body :is(.filter-button,.sort-label select){border:var(--line) solid var(--k-ink);border-radius:var(--r-btn)}
+html body .filter-button[aria-pressed="true"]{background:var(--k-purple);color:var(--k-cream)}
+
+/* Kartu, kolom isian, dan garis */
+html body #contact textarea{border:var(--line) solid var(--k-ink);border-radius:var(--r-card)}
+html body .faq-page [data-block]{background:#fffaf0;border:var(--line) solid var(--k-ink);border-radius:var(--r-card)}
+
+/* Halaman baca memakai latar cream */
+html body:has(>main.archive){background:var(--k-cream)}
+html body>main.archive{background:var(--k-cream)}
+html body :is(.filter-button,.sort-label select):is(:hover,:focus-visible){transform:none!important;translate:none!important}
+
+/* Ikon About: lompat sekali lalu kembali, sama seperti Contact */
+html body .social-media .social-link a i:hover{transform:none}
