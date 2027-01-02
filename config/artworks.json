@@ -9,7 +9,7 @@
     "description": "I am trying something new.\n\nI wanted to explore a clean, minimalist style while playing with the lighting, texture, palette and mood. So I created this.",
     "workType": "Personal",
     "featured": true,
-    "cover": "/assets/img/illustrations/thumbnails/nocturne.jpg",
+    "cover": "/assets/img/illustrations/nocturne.jpg",
     "slides": [
       {
         "src": "/assets/img/illustrations/nocturne.jpg",
@@ -38,22 +38,196 @@
     ],
     "workType": "Personal",
     "featured": false,
-    "cover": "/assets/img/illustrations/thumbnails/unsent-ciao.jpg",
+    "cover": "/assets/img/illustrations/unsent-ciao.jpg",
     "slides": [
       {
         "src": "/assets/img/illustrations/thumbnails/unsent-ciao.jpg",
         "label": "Final artwork"
       },
       {
-        "src": "/assets/img/illustrations/thumbnails/unsent-ciao-slide2.jpg",
+        "src": "/assets/img/illustrations/unsent-ciao-slide2.jpg",
         "label": "Final artwork"
       },
       {
-        "src": "/assets/img/illustrations/thumbnails/unsent-ciao-slide3.jpg",
+        "src": "/assets/img/illustrations/unsent-ciao-slide3.jpg",
         "label": "Final artwork"
       },
       {
-        "src": "/assets/img/illustrations/thumbnails/unsent-ciao-slide4.jpg",
+        "src": "/assets/img/illustrations/unsent-ciao-slide4.jpg",
+        "label": "Final artwork"
+      }
+    ]
+  },
+  {
+    "id": "lost-yet-anchored",
+    "title": "Lost yet Anchored",
+    "year": 2026,
+    "categories": [
+      "Otherworldly"
+    ],
+    "workType": "Personal",
+    "featured": false,
+    "cover": "/assets/img/illustrations/lost-yet-anchored.jpg",
+    "slides": [
+      {
+        "src": "/assets/img/illustrations/lost-yet-anchored.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/lost-yet-anchored-slide2.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/lost-yet-anchored-slide3.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/lost-yet-anchored-slide4.jpg",
+        "label": "Final artwork"
+      }
+    ]
+  },
+  {
+    "id": "blue-hours",
+    "title": "Blue Hours",
+    "year": 2026,
+    "categories": [
+      "Otherworldly"
+    ],
+    "workType": "Personal",
+    "featured": false,
+    "cover": "/assets/img/illustrations/blue-hours.jpg",
+    "slides": [
+      {
+        "src": "/assets/img/illustrations/blue-hours.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/blue-hours-slide2.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/blue-hours-slide3.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/blue-hours-slide4.jpg",
+        "label": "Final artwork"
+      }
+    ]
+  },
+  {
+    "id": "taxidermy-of-amber",
+    "title": "Taxidermy of Amber",
+    "year": 2026,
+    "categories": [
+      "Otherworldly"
+    ],
+    "workType": "Personal",
+    "featured": false,
+    "cover": "/assets/img/illustrations/taxidermy-of-amber.jpg",
+    "slides": [
+      {
+        "src": "/assets/img/illustrations/taxidermy-of-amber.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/taxidermy-of-amber-slide2.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/taxidermy-of-amber-slide3.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/taxidermy-of-amber-slide4.jpg",
+        "label": "Final artwork"
+      }
+    ]
+  },
+  {
+    "id": "dead-end-latitude",
+    "title": "Dead End Latitude",
+    "year": 2026,
+    "categories": [
+      "Otherworldly"
+    ],
+    "workType": "Personal",
+    "featured": false,
+    "cover": "/assets/img/illustrations/dead-end-latitude.jpg",
+    "slides": [
+      {
+        "src": "/assets/img/illustrations/dead-end-latitude.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/dead-end-latitude-slide2.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/dead-end-latitude-slide3.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/dead-end-latitude-slide4.jpg",
+        "label": "Final artwork"
+      }
+    ]
+  },
+  {
+    "id": "vertical-cul-de-sac",
+    "title": "Vertical cul-de-sac",
+    "year": 2026,
+    "categories": [
+      "Otherworldly"
+    ],
+    "workType": "Personal",
+    "featured": false,
+    "cover": "/assets/img/illustrations/vectical-cul-de-sac.jpg",
+    "slides": [
+      {
+        "src": "/assets/img/illustrations/vectical-cul-de-sac.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/vertical-cul-de-sac-slide2.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/vertical-cul-de-sac-slide3.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/vertical-cul-de-sac-slide4.jpg",
+        "label": "Final artwork"
+      }
+    ]
+  },
+  {
+    "id": "wintered-wake",
+    "title": "Wintered Wake",
+    "year": 2026,
+    "categories": [
+      "Otherworldly"
+    ],
+    "workType": "Personal",
+    "featured": false,
+    "cover": "/assets/img/illustrations/wintered-wake.jpg",
+    "slides": [
+      {
+        "src": "/assets/img/illustrations/wintered-wake.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/wintered-wake-slide2.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/wintered-wake-slide3.jpg",
+        "label": "Final artwork"
+      },
+      {
+        "src": "/assets/img/illustrations/wintered-wake-slide4.jpg",
         "label": "Final artwork"
       }
     ]
